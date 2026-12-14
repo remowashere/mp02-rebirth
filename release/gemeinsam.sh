@@ -67,6 +67,10 @@ einstellungen_setzen() {
   s system accelerometer_rotation 0
   s secure location_providers_allowed +gps   # GPS an: nur Karten und Wetter fragen ihn ab, und nur auf Knopfdruck
   s system screen_off_timeout 30000
+  # Punkts eigene Tastatur (T9 mit deutschem Woerterbuch, abc per Mehrfachdruck, 123; # wechselt, # lang = Sprache)
+  local ime=com.iqqijni.dv12key/.keyboard_service.view.HDKeyboardService
+  adb shell pm enable com.iqqijni.dv12key </dev/null >/dev/null 2>&1
+  adb shell ime enable $ime </dev/null >/dev/null 2>&1; adb shell ime set $ime </dev/null >/dev/null 2>&1
   s system status_bar_show_battery_percent 1
   s global animator_duration_scale 0.4       # Menues gleiten schneller
   s global window_animation_scale 0.5
