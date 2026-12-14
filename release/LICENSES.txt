@@ -10,7 +10,7 @@ tools/adb, tools/fastboot (falls im Paket enthalten)
   liegen, soweit vorhanden, als tools/NOTICE-platform-tools.txt bei.
 
 apps/0_tt9.apk
-  Traditional T9, (c) Dimo Karaivanov and contributors. Apache License 2.0.
+  Traditional T9, (c) die Autorinnen und Autoren von TT9. Lizenz: Apache License 2.0.
   Quelltext: https://github.com/sspanak/tt9
 
 apps/0_ankidroid.apk
