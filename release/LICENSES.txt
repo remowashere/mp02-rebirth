@@ -11,7 +11,7 @@ tools/adb, tools/fastboot (falls im Paket enthalten)
 
 apps/0_tt9.apk
   Traditional T9, (c) die Autorinnen und Autoren von TT9. Lizenz: Apache License 2.0.
-  Quelltext: https://github.com/sspanak/tt9
+  Quelltext: https://github.com/sspanak/tt9 (fuer MP02 Rebirth angepasst: Farbschema „Punkt“, Leiste ohne Klammern)
 
 apps/0_ankidroid.apk
   AnkiDroid, (c) AnkiDroid Open Source Team.
