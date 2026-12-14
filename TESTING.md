@@ -36,7 +36,7 @@ machen“ im Assistenten.
 ### Start
 - [ ] Als Startbildschirm setzen; Start-Taste aus jeder App führt zur Uhr; nach Neustart erscheint unserer
 - [ ] Uhr springt zur vollen Minute um (auch nach 10 min Bildschirm aus und wieder an sofort richtig)
-- [ ] Menü: alle 19 Einträge öffnen die richtige App; nicht installierte fehlen einfach
+- [ ] Menü: alle 18 Einträge öffnen die richtige App; nicht installierte fehlen einfach
 - [ ] Statusmenü (hoch): Lautlos, Flugmodus, Bluetooth, Wi-Fi schalten wirklich (Flugmodus/Tethering öffnen sonst die Einstellungen)
 - [ ] Ziffer → Wählfeld mit dieser Ziffer; 0 lang → +; 1 lang → Mailbox; 2–9 lang → Kurzwahl aus Kontakte
 - [ ] Benachrichtigungen (runter): verpasste Anrufe, neue SMS, nächster Wecker – Punkt öffnet die richtige App

@@ -87,6 +87,17 @@ def compare(app, base, other, lang):
             continue  # die Form "one" darf die Zahl weglassen
         if bp != op: err(f'{where}: {k[1]} Platzhalter {sorted(op)} statt {sorted(bp)}')
 
+def start_menu():
+    """Start.APPS und R.array.app_names muessen gleich lang sein: menue() nimmt namen[j] zum Eintrag APPS[j],
+    ein Eintrag zu viel oder zu wenig verschiebt alle folgenden Namen."""
+    src = open(os.path.join(ROOT, 'start', 'src', 'de', 'schlenstedt', 'mp02', 'start', 'Start.java'), encoding='utf-8').read()
+    m = re.search(r'String\[\]\[\]\s+APPS\s*=\s*\{(.*?)\n\s*\};', src, re.S)
+    if not m: err('start: Start.APPS nicht gefunden'); return
+    n = len(re.findall(r'^\s*\{', m.group(1), re.M))
+    names = load(os.path.join(ROOT, 'start', 'res', 'values', 'strings.xml')) or {}
+    k = len(names.get(('array', 'app_names'), []))
+    if k != n: err(f'start: R.array.app_names hat {k} Eintraege, Start.APPS aber {n} (Menuenamen verrutschen)')
+
 def main():
     common_keys = set()
     for f in glob.glob(os.path.join(ROOT, 'common', '**', '*.java'), recursive=True):
@@ -123,6 +134,7 @@ def main():
                 p = re.search(r'^package ([\w.]+);', src, re.M).group(1)
                 if p != pkg and not re.search(r'^import %s\.R;' % re.escape(pkg), src, re.M):
                     err(f'{rel}: benutzt R, liegt aber nicht im Paket {pkg} (import {pkg}.R; ergaenzen)')
+    start_menu()
     for e in errors: print(e)
     print('OK' if not errors else f'{len(errors)} Fehler')
     return 1 if errors else 0
