@@ -16,7 +16,7 @@
     <string name="play">Afspelen</string>
     <string name="view_photo">Foto bekijken</string>
     <string name="reply">Antwoorden</string>
-    <string name="record_voice">Spraakbericht opnemen (1 lang)</string>
+    <string name="record_voice">Spraakbericht opnemen (houd 1 ingedrukt)</string>
     <string name="refresh">Vernieuwen</string>
     <string name="refreshing">Vernieuwen…</string>
     <string name="please_enter_message">Typ eerst een bericht</string>
@@ -35,12 +35,12 @@
         <item quantity="other">%1$d nieuwe berichten</item>
     </plurals>
     <!-- gemeinsame Klassen (common/) -->
-    <string name="common_no_access">No access</string>
-    <string name="common_no_gps">No GPS reception</string>
-    <string name="common_no_wifi_no_cell">No Wi-Fi and no network in range</string>
-    <string name="common_not_mapped">This place is not mapped</string>
-    <string name="common_locating_unreachable">Location service unreachable</string>
-    <string name="common_no_connection">No connection</string>
-    <string name="common_no_server">No server set up (MP02/server.txt)</string>
-    <string name="common_home">Home</string>
+    <string name="common_no_access">Geen toegang</string>
+    <string name="common_no_gps">Geen gps-ontvangst</string>
+    <string name="common_no_wifi_no_cell">Geen wifi en geen netwerk in bereik</string>
+    <string name="common_not_mapped">Deze plek staat niet op de kaart</string>
+    <string name="common_locating_unreachable">Locatiedienst niet bereikbaar</string>
+    <string name="common_no_connection">Geen verbinding</string>
+    <string name="common_no_server">Geen server ingesteld (MP02/server.txt)</string>
+    <string name="common_home">Thuis</string>
 </resources>
