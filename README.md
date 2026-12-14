@@ -30,6 +30,7 @@ phone's language (see [Languages](#languages)).
 | `codes/` | Codes | TOTP two-factor codes, offline |
 | `listen/` | Listen | Shared lists – needs your **own** server (`server/api.php`), off by default |
 | `frage/` | Frage | Questions to Claude – needs your **own** server, off by default |
+| `chat/` | Chat | Signal, Telegram & Co. through your **own** Matrix server and `server/mp02-gateway`, off by default |
 | `helfer/` | Helfer | Brightness, quiet mode, colours, key help, ear detection during calls; **first-time setup** (own menu entry) |
 
 `apps.txt` is the single list of apps that all scripts read. `common/` holds the shared UI and helpers.
@@ -96,6 +97,12 @@ Optional for the package: `ANKIDROID_APK=<path>` (needed by the Anki app), `LK2N
 they stay offline. `server/api.php` is a small PHP endpoint you can host yourself (data directory via `MP02_DATA`,
 access token file, optional Anthropic API key). `einrichten.sh` can push the URL and token
 (`MP02_SERVER`, `MP02_TOKEN_FILE`).
+
+`Chat` talks only to `server/mp02-gateway`, a small Go service next to your own Matrix homeserver (with bridges for
+Signal, Telegram …). It is a verified session of your account, decrypts on your server and gives the phone a tiny
+JSON API behind HTTPS; the phone gets only a revocable token, never your Matrix login. Without
+`Download/mp02_chat.txt` (URL and token, optionally a Cloudflare Access service token) the app stays offline.
+Setup: [`server/mp02-gateway/README.md`](server/mp02-gateway/README.md).
 
 ### Boot animation
 

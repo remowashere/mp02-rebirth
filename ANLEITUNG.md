@@ -90,6 +90,9 @@ Punkt starten/Pause/weiter · 4/6 Atemtempo bzw. Zeit · 0 zweimal beenden · Zu
 ## Tickets und Codes
 Punkt: Ticket groß und hell · 0 zweimal entfernen · neue Tickets (.pkpass) bzw. Codes (codes.txt) in den Download-Ordner legen
 
+## Chat
+Punkt Gespräch öffnen · hoch/runter Nachricht für Nachricht (oben: ältere laden) · unten raus oder # schreiben, Punkt sendet · * Sprachnachricht aufnehmen, Punkt oder * sendet, Zurück verwirft · Punkt auf Nachricht: abspielen, Foto ansehen, antworten · * in der Liste neu laden. Braucht den eigenen Server (`server/mp02-gateway`); Zugang einmalig als `Download/mp02_chat.txt`.
+
 ## Claude
 Punkt senden · hoch/runter blättern · # neue Frage
 

@@ -16,7 +16,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Verbindung zur eigenen MP02-Gateway (Matrix-Tussenpost, siehe comms/mp02-gateway).
+ * Verbindung zur eigenen mp02-gateway (siehe server/mp02-gateway/README.md).
  *
  * Zugangsdaten stehen nicht im Code. Sie kommen einmalig als Datei Download/mp02_chat.txt aufs Telefon
  * (Zeilen url=…, token=…, optional cf_id=… und cf_secret=… fuer Cloudflare Access), werden in die
