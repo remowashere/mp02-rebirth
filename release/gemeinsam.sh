@@ -119,7 +119,7 @@ startseite_setzen() {
 standard_setzen() {
   local da; da=$(adb shell pm list packages "$P" </dev/null | tr -d '\r')
   case "$da" in *"$P.start"*) startseite_setzen ;; esac
-  case "$da" in *"$P.telefon"*) adb shell cmd telecom set-default-dialer "$P.telefon" </dev/null >/dev/null 2>&1 ;; esac
+  case "$da" in *"$P.telefon"*) adb shell telecom set-default-dialer "$P.telefon" </dev/null >/dev/null 2>&1 ;; esac
   case "$da" in *"$P.nachrichten"*)
     adb shell settings put secure sms_default_application "$P.nachrichten" </dev/null
     # Als Standard-SMS-App muss sie in die SMS-Datenbank schreiben duerfen (sonst gehen empfangene SMS verloren)
