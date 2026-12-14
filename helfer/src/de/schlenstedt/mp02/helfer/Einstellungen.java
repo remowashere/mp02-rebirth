@@ -22,8 +22,10 @@ public class Einstellungen extends Activity {
     static boolean get(Context c, String k) { return p(c).getBoolean(k, !k.equals(RUHE_FAV) && !k.equals(HELL_AUTO) && !k.equals(Annehmen.HEBEN) && !k.equals(LAUT_PFEILE) && !k.equals(Sensorruhe.KEY)); } // Sensorruhe ab Werk aus: der Startbildschirm ist jetzt selbst repariert
 
     Punkt.Liste liste;
-    static final int HAUPT = 0, TELEFON = 1, WEITERE = 2, KUERZEL = 3, TASTEN = 4;
+    static final int HAUPT = 0, TELEFON = 1, WEITERE = 2, KUERZEL = 3, TASTEN = 4, AUSWAHL = 5;
     int seite = HAUPT, merk, bereich, merkBereich;
+    // Auswahlliste wie bei Punkt: Werte untereinander, der aktuelle ist gewaehlt; Punkt uebernimmt, Zurueck verwirft
+    String wahlKey; String[] wahlWerte; int wahlVon, wahlMerk;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -45,7 +47,6 @@ public class Einstellungen extends Activity {
             it.add(new Punkt.Item(getString(R.string.warm_light), wm[Warm.modus(this)], Warm.MODUS));
             it.add(new Punkt.Item(getString(R.string.screen_off_after), getString(R.string.seconds, zeit() / 1000), "zeit"));
             it.add(new Punkt.Item(getString(R.string.silent_in_status_menu), getString(sys("vibrate_when_ringing", 0) == 1 ? R.string.with_vibration : R.string.fully_silent), "lautlos"));
-            it.add(new Punkt.Item(getString(R.string.lock_sound), sys("lockscreen_sounds_enabled", 1) == 1 ? getString(R.string.on) : aus, "sperrton"));
             it.add(new Punkt.Item(getString(R.string.quiet_mode), Ruhe.on(this) ? getString(R.string.quiet_mode_on) : aus, "ruhe"));
             android.app.AlarmManager.AlarmClockInfo next = ((android.app.AlarmManager) getSystemService(ALARM_SERVICE)).getNextAlarmClock();
             // nur fuer Punkts Uhr: unser eigener Wecker kennt „Ausschalten“ im Menue des Weckers
@@ -59,6 +60,8 @@ public class Einstellungen extends Activity {
         } else if (seite == KUERZEL) {
             String[] bereiche = Kuerzel.bereiche(this);
             for (int i = 0; i < bereiche.length; i++) it.add(new Punkt.Item(bereiche[i], null, "b" + i));
+        } else if (seite == AUSWAHL) {
+            for (int i = 0; i < wahlWerte.length; i++) it.add(new Punkt.Item(wahlWerte[i], null, "w" + i));
         } else if (seite == TASTEN) {
             for (String[] t : Kuerzel.tasten(this, bereich)) it.add(new Punkt.Item(t[0], t[1], "info"));
         } else if (seite == TELEFON) {
@@ -127,6 +130,8 @@ public class Einstellungen extends Activity {
                 if (it == null) return true;
                 String k = (String) it.tag;
                 if (k.equals("info")) return true;
+                if (seite == AUSWAHL && k.startsWith("w")) { waehle(Integer.parseInt(k.substring(1))); seite = wahlVon; fill(wahlMerk); return true; }
+                if (wahl(k)) return true;
                 if (k.equals("sys")) { try { startActivity(new android.content.Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } return true; }
                 if (k.equals("s3")) { merk = liste.selected(); seite = KUERZEL; fill(0); return true; }
                 if (k.startsWith("b") && seite == KUERZEL) { merkBereich = liste.selected(); bereich = Integer.parseInt(k.substring(1)); seite = TASTEN; fill(0); liste.status(Kuerzel.bereiche(this)[bereich]); return true; }
@@ -185,10 +190,37 @@ public class Einstellungen extends Activity {
                 return true;
             }
             case KeyEvent.KEYCODE_BACK:
+                if (seite == AUSWAHL) { seite = wahlVon; fill(wahlMerk); return true; }
                 if (seite == TASTEN) { seite = KUERZEL; fill(merkBereich); return true; }
                 if (seite != HAUPT) { seite = HAUPT; fill(merk); return true; }
                 return super.onKeyDown(c, e);
             default: return super.onKeyDown(c, e);
         }
+    }
+
+    /** Mehrstufige Werte oeffnen eine Auswahlliste statt reihum zu schalten. */
+    boolean wahl(String k) {
+        String[] w; int jetzt;
+        switch (k) {
+            case "hell": w = new String[HELL.length]; for (int i = 0; i < w.length; i++) w[i] = getString(R.string.brightness_of_5, i + 1); jetzt = hell() - 1; break;
+            case "farbe": w = getResources().getStringArray(R.array.farbe_namen); jetzt = Farbe.modus(this); break;
+            case "zeit": w = new String[ZEIT.length]; jetzt = 0;
+                for (int i = 0; i < w.length; i++) { w[i] = getString(R.string.seconds, ZEIT[i] / 1000); if (ZEIT[i] <= zeit()) jetzt = i; } break;
+            default:
+                if (k.equals(Warm.MODUS)) { w = getResources().getStringArray(R.array.warm_modi); jetzt = Warm.modus(this); }
+                else if (k.equals(Warm.STAERKE)) { w = getResources().getStringArray(R.array.warm_staerken); jetzt = Warm.staerke(this); }
+                else return false;
+        }
+        wahlKey = k; wahlWerte = w; wahlVon = seite; wahlMerk = liste.selected(); seite = AUSWAHL;
+        fill(Math.max(0, Math.min(jetzt, w.length - 1)));
+        return true;
+    }
+
+    void waehle(int i) {
+        String k = wahlKey;
+        if (k.equals("hell")) hell(i + 1 - hell());
+        else if (k.equals("farbe")) { if (Farbe.setze(this, i)) Punkt.fenster(this); else liste.status(getString(R.string.no_permission)); }
+        else if (k.equals("zeit")) putSys(android.provider.Settings.System.SCREEN_OFF_TIMEOUT, ZEIT[i]);
+        else { p(this).edit().putInt(k, i).apply(); Warm.auto(this); }
     }
 }

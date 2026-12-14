@@ -434,5 +434,4 @@
     </string-array>
     <string name="system">System</string>
     <string name="system_sub">WLAN, Bluetooth, Datum, Sprache</string>
-    <string name="lock_sound">Entsperrton</string>
 </resources>

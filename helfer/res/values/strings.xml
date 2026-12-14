@@ -434,5 +434,4 @@
     </string-array>
     <string name="system">System</string>
     <string name="system_sub">Wi-Fi, Bluetooth, date, language</string>
-    <string name="lock_sound">Unlock sound</string>
 </resources>
