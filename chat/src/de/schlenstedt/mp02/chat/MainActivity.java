@@ -275,7 +275,9 @@ public class MainActivity extends Activity {
         Zeilen.Z alt = zeilen.current();
         Object altTag = alt == null ? null : alt.tag;
         List<Zeilen.Z> l = new ArrayList<>();
-        int sel = 0;
+        int sel = 0, ungelesen = 0;
+        for (int i = 0; i < raeume.length(); i++) { JSONObject r = raeume.optJSONObject(i); if (r != null) ungelesen += Math.max(0, r.optInt("unread")); }
+        Melder.zaehler(this, ungelesen);
         for (int i = 0; i < raeume.length(); i++) {
             JSONObject r = raeume.optJSONObject(i);
             if (r == null) continue;

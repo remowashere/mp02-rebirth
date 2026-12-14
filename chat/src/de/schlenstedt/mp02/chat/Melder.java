@@ -56,6 +56,7 @@ public final class Melder extends JobService {
                 summe += n;
                 if (o.optLong("ts") > neuste) { neuste = o.optLong("ts"); wer = o.optString("name"); was = o.optString("preview"); }
             }
+            zaehler(c, summe);
             SharedPreferences p = Gw.prefs(c);
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
             if (summe == 0) { nm.cancel(JOB); p.edit().putLong("gemeldet", 0).apply(); return; }
@@ -63,6 +64,14 @@ public final class Melder extends JobService {
             p.edit().putLong("gemeldet", neuste).apply();
             melden(c, summe, wer, was);
         } catch (Exception ignored) { }
+    }
+
+    /** Ungelesene an den Startbildschirm melden (verbreitetes Badge-Signal, z. B. fuer Launcher mit Zaehlern). */
+    static void zaehler(Context c, int n) {
+        c.sendBroadcast(new Intent("android.intent.action.BADGE_COUNT_UPDATE")
+            .putExtra("badge_count", n)
+            .putExtra("badge_count_package_name", c.getPackageName())
+            .putExtra("badge_count_class_name", MainActivity.class.getName()));
     }
 
     static void melden(Context c, int summe, String wer, String was) {
@@ -79,6 +88,7 @@ public final class Melder extends JobService {
             .setContentText(wer + ": " + was)
             .setContentIntent(pi)
             .setAutoCancel(true)
+            .setNumber(summe) // Zaehler fuer Startbildschirme mit Badges
             .build();
         nm.notify(JOB, n);
     }
