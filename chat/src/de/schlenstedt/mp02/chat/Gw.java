@@ -129,10 +129,10 @@ final class Gw {
         json("/v1/rooms/" + enc(raum) + "/send", new JSONObject().put("body", text).put("txn", txn));
     }
 
-    void sprache(String raum, File f, long ms) throws Exception {
+    void sprache(String raum, File f, long ms, String mime) throws Exception {
         byte[] b;
         try (FileInputStream in = new FileInputStream(f)) { b = lesen(in); }
-        post("/v1/rooms/" + enc(raum) + "/voice?ms=" + ms, "audio/mp4", b);
+        post("/v1/rooms/" + enc(raum) + "/voice?ms=" + ms, mime, b);
     }
 
     void gelesen(String raum, String event) throws Exception {

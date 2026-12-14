@@ -280,6 +280,7 @@ public class MainActivity extends Activity {
             JSONObject r = raeume.optJSONObject(i);
             if (r == null) continue;
             String id = r.optString("id");
+            dienste.put(id, r.optString("service"));
             String sub = dienst(r.optString("service")) + (r.optLong("ts") > 0 ? " · " + wann(r.optLong("ts")) : "") + " · " + vorschau(r.optString("preview"));
             boolean entwurf = entwuerfe.get(id) != null && !entwuerfe.get(id).trim().isEmpty();
             if (id.equals(altTag)) sel = l.size();
@@ -457,6 +458,9 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- Spraakbericht
 
+    final java.util.HashMap<String, String> dienste = new java.util.HashMap<>();
+    String aufnahmeMime = "audio/mp4";
+
     void aufnahmeStart() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 2);
@@ -464,11 +468,14 @@ public class MainActivity extends Activity {
             return;
         }
         spielStop();
-        aufnahme = new File(getCacheDir(), "aufnahme.m4a");
+        // Signal nimmt Sprachnachrichten nur als AAC (ADTS) an, Telegram u. a. als MP4/M4A
+        boolean adts = "signal".equals(dienste.get(raum));
+        aufnahmeMime = adts ? "audio/aac" : "audio/mp4";
+        aufnahme = new File(getCacheDir(), adts ? "aufnahme.aac" : "aufnahme.m4a");
         try {
             rec = new MediaRecorder();
             rec.setAudioSource(MediaRecorder.AudioSource.MIC);
-            rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+            rec.setOutputFormat(adts ? MediaRecorder.OutputFormat.AAC_ADTS : MediaRecorder.OutputFormat.MPEG_4);
             rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
             rec.setAudioSamplingRate(16000);
             rec.setAudioChannels(1);
@@ -521,12 +528,12 @@ public class MainActivity extends Activity {
         zeige(FADEN);
         if (!ok || ms < 700) { melde(getString(R.string.too_short)); return; }
         final File f = aufnahme;
-        final String r = raum;
+        final String r = raum, mime = aufnahmeMime;
         final Gw g = gw;
         melde(getString(R.string.sending));
         bg.execute(() -> {
             try {
-                g.sprache(r, f, ms);
+                g.sprache(r, f, ms, mime);
                 if (!f.delete()) f.deleteOnExit();
                 runOnUiThread(() -> ladeFaden(false));
             } catch (Exception e) { runOnUiThread(() -> melde(getString(R.string.not_sent))); }

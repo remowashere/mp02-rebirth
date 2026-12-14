@@ -177,7 +177,7 @@ func (g *gateway) hVoice(w http.ResponseWriter, r *http.Request) {
 	ms, _ := strconv.Atoi(r.URL.Query().Get("ms"))
 	content := &event.MessageEventContent{
 		MsgType:      event.MsgAudio,
-		Body:         "Spraakbericht.m4a",
+		Body:         "Voice message" + voiceExt(mime),
 		Info:         &event.FileInfo{MimeType: mime, Size: len(data), Duration: ms},
 		MSC3245Voice: &event.MSC3245Voice{},
 		MSC1767Audio: &event.MSC1767Audio{Duration: ms},
@@ -284,4 +284,17 @@ func writeJSON(w http.ResponseWriter, code int, v any) {
 
 func writeErr(w http.ResponseWriter, code int, msg string) {
 	writeJSON(w, code, map[string]any{"error": msg})
+}
+
+// voiceExt: file name extension for the recording's mime type (bridges look at both).
+func voiceExt(mime string) string {
+	switch strings.SplitN(mime, ";", 2)[0] {
+	case "audio/aac":
+		return ".aac"
+	case "audio/ogg":
+		return ".ogg"
+	case "audio/mpeg":
+		return ".mp3"
+	}
+	return ".m4a"
 }
