@@ -37,8 +37,16 @@ final class Sync {
 
     static boolean hasLogin(Context c) { return !prefs(c).getString("user", "").isEmpty(); }
 
+    /** Termine vorhanden: aus Androids Kalenderspeicher (Agenda) oder ueber die eigene iCloud-Anmeldung. */
+    static boolean bereit(Context c) { return Agenda.aktiv(c) || hasLogin(c); }
+
     // ---------- Zwischenspeicher ----------
     static List<Ev> load(Context c) {
+        if (Agenda.aktiv(c)) {
+            List<Ev> evs = Agenda.load(c);
+            teilen(evs);
+            return evs;
+        }
         List<Ev> out = new ArrayList<>();
         try {
             File f = new File(c.getFilesDir(), "termine.json");
@@ -89,6 +97,7 @@ final class Sync {
     // ---------- Abgleich ----------
     /** Laedt alle Kalender neu. Gibt eine Fehlermeldung oder null zurueck. */
     static String run(Context c) {
+        if (Agenda.aktiv(c)) { Agenda.abgleichen(c); return null; } // der Sync-Adapter gleicht ab, die App liest danach neu
         if (!Erinnerung.uhrOk()) return c.getString(R.string.clock_not_set);
         SharedPreferences p = prefs(c);
         String auth = "Basic " + Base64.encodeToString((p.getString("user", "") + ":" + p.getString("pass", "")).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);

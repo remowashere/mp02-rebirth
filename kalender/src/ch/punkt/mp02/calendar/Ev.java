@@ -8,6 +8,9 @@ final class Ev implements Comparable<Ev> {
     boolean allDay;
     int rem = -1; // Erinnerung in Minuten vor Beginn, -1 = keine
     String title = "", location = "", cal = "", uid = "";
+    // Nur aus Androids Kalenderspeicher (Agenda): Termin-ID, Kalender, Serie, darf geaendert werden
+    long id = -1, calId = -1;
+    boolean serie, schreibbar;
 
     JSONObject toJson() throws Exception {
         JSONObject o = new JSONObject();

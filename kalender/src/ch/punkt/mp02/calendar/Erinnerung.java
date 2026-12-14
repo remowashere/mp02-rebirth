@@ -116,11 +116,25 @@ public class Erinnerung extends BroadcastReceiver {
         }).start();
     }
 
-    /** Abgleich alle 4 h im Hintergrund (nur mit Anmeldung und Netz). */
+    static final int JOB_ABGLEICH = 42, JOB_AENDERUNG = 43;
+
+    /**
+     * Mit Androids Kalenderspeicher: gleicht der Sync-Adapter ab; die App plant nur die Erinnerungen neu,
+     * sobald sich dort etwas aendert (einmaliger Auftrag, nach jedem Lauf neu gestellt).
+     * Sonst: eigener Abgleich alle 4 h im Hintergrund (nur mit Anmeldung und Netz).
+     */
     static void job(Context c) {
-        if (!Sync.hasLogin(c)) return;
         JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-        js.schedule(new JobInfo.Builder(42, new ComponentName(c, Abgleich.class))
+        if (Agenda.aktiv(c)) {
+            js.cancel(JOB_ABGLEICH);
+            js.schedule(new JobInfo.Builder(JOB_AENDERUNG, new ComponentName(c, Abgleich.class))
+                .addTriggerContentUri(new JobInfo.TriggerContentUri(android.provider.CalendarContract.CONTENT_URI,
+                    JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS))
+                .setTriggerContentUpdateDelay(5000).setTriggerContentMaxDelay(60000).build());
+            return;
+        }
+        if (!Sync.hasLogin(c)) return;
+        js.schedule(new JobInfo.Builder(JOB_ABGLEICH, new ComponentName(c, Abgleich.class))
             .setPeriodic(4 * 3600000L).setPersisted(true)
             .setRequiresBatteryNotLow(true)
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
@@ -128,6 +142,10 @@ public class Erinnerung extends BroadcastReceiver {
 
     public static class Abgleich extends JobService {
         @Override public boolean onStartJob(final JobParameters p) {
+            if (p.getJobId() == JOB_AENDERUNG) {
+                new Thread(() -> { plan(this, Sync.load(this)); jobFinished(p, false); job(this); }).start();
+                return true;
+            }
             // nicht gleich nach dem Start (Lastspitze) und nicht mit falscher Uhr (Zeitfenster wuerde 2018 abgefragt)
             if (android.os.SystemClock.elapsedRealtime() < 15 * 60000L || !uhrOk()) return false;
             new Thread(() -> { Sync.run(this); plan(this, Sync.load(this)); jobFinished(p, false); }).start();

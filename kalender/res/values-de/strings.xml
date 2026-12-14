@@ -38,4 +38,28 @@
     <string name="apple_id">Apple-ID (E-Mail)</string>
     <string name="app_password">App-spezifisches Passwort</string>
     <string name="dot_key_save">Punkt-Taste: speichern</string>
+    <!-- Bearbeiten im Kalenderspeicher (Agenda) -->
+    <string name="ed_new_event">+ Neuer Termin</string>
+    <string name="ed_new_header">Neuer Termin</string>
+    <string name="ed_edit_header">Termin bearbeiten</string>
+    <string name="ed_edit">Bearbeiten</string>
+    <string name="ed_delete">Löschen</string>
+    <string name="ed_no">Nein</string>
+    <string name="ed_yes_delete">Ja, löschen</string>
+    <string name="ed_f_title">Titel</string>
+    <string name="ed_f_date">Datum (TT.MM.JJJJ)</string>
+    <string name="ed_f_start">Beginn (HH:MM, leer = ganztägig)</string>
+    <string name="ed_f_end">Ende (HH:MM)</string>
+    <string name="ed_f_location">Ort</string>
+    <string name="ed_f_reminder">Erinnerung (Minuten vorher)</string>
+    <string name="ed_f_calendar">Kalender: %1$s</string>
+    <string name="ed_save">Speichern</string>
+    <string name="ed_saved">Gespeichert</string>
+    <string name="ed_deleted">Gelöscht</string>
+    <string name="ed_save_failed">Speichern fehlgeschlagen</string>
+    <string name="ed_bad_date">Ungültiges Datum</string>
+    <string name="ed_bad_time">Ungültige Uhrzeit</string>
+    <string name="ed_end_before">Ende liegt vor dem Beginn</string>
+    <string name="ed_series">Serientermin: bitte am Computer ändern</string>
+    <string name="ed_read_only">Dieser Kalender ist schreibgeschützt</string>
 </resources>

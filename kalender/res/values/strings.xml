@@ -38,4 +38,28 @@
     <string name="apple_id">Apple ID (email)</string>
     <string name="app_password">App-specific password</string>
     <string name="dot_key_save">Dot key: save</string>
+    <!-- Bearbeiten im Kalenderspeicher (Agenda) -->
+    <string name="ed_new_event">+ New event</string>
+    <string name="ed_new_header">New event</string>
+    <string name="ed_edit_header">Edit event</string>
+    <string name="ed_edit">Edit</string>
+    <string name="ed_delete">Delete</string>
+    <string name="ed_no">No</string>
+    <string name="ed_yes_delete">Yes, delete</string>
+    <string name="ed_f_title">Title</string>
+    <string name="ed_f_date">Date (DD.MM.YYYY)</string>
+    <string name="ed_f_start">Start (HH:MM, empty = all day)</string>
+    <string name="ed_f_end">End (HH:MM)</string>
+    <string name="ed_f_location">Location</string>
+    <string name="ed_f_reminder">Reminder (minutes before)</string>
+    <string name="ed_f_calendar">Calendar: %1$s</string>
+    <string name="ed_save">Save</string>
+    <string name="ed_saved">Saved</string>
+    <string name="ed_deleted">Deleted</string>
+    <string name="ed_save_failed">Could not save</string>
+    <string name="ed_bad_date">Invalid date</string>
+    <string name="ed_bad_time">Invalid time</string>
+    <string name="ed_end_before">End is before start</string>
+    <string name="ed_series">Recurring event: change it on your computer</string>
+    <string name="ed_read_only">This calendar is read-only</string>
 </resources>
