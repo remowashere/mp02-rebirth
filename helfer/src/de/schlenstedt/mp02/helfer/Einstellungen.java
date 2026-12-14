@@ -56,6 +56,7 @@ public class Einstellungen extends Activity {
             it.add(new Punkt.Item(getString(R.string.calls), null, "s1"));
             it.add(new Punkt.Item(getString(R.string.more), null, "s2"));
             it.add(new Punkt.Item(getString(R.string.key_help), Punkt.hinweiseAn(this) ? getString(R.string.key_help_on) : aus, "hilfe"));
+            it.add(new Punkt.Item(getString(R.string.language), getResources().getStringArray(R.array.sprachen)[Sprache.aktuell()], "sprache"));
             it.add(new Punkt.Item(getString(R.string.system), null, "sys"));
         } else if (seite == KUERZEL) {
             String[] bereiche = Kuerzel.bereiche(this);
@@ -203,6 +204,7 @@ public class Einstellungen extends Activity {
         String[] w; int jetzt;
         switch (k) {
             case "hell": w = new String[HELL.length]; for (int i = 0; i < w.length; i++) w[i] = getString(R.string.brightness_of_5, i + 1); jetzt = hell() - 1; break;
+            case "sprache": w = getResources().getStringArray(R.array.sprachen); jetzt = Sprache.aktuell(); break;
             case "farbe": w = getResources().getStringArray(R.array.farbe_namen); jetzt = Farbe.modus(this); break;
             case "zeit": w = new String[ZEIT.length]; jetzt = 0;
                 for (int i = 0; i < w.length; i++) { w[i] = getString(R.string.seconds, ZEIT[i] / 1000); if (ZEIT[i] <= zeit()) jetzt = i; } break;
@@ -218,7 +220,8 @@ public class Einstellungen extends Activity {
 
     void waehle(int i) {
         String k = wahlKey;
-        if (k.equals("hell")) hell(i + 1 - hell());
+        if (k.equals("sprache")) { if (!Sprache.setze(i)) liste.status(getString(R.string.no_permission)); }
+        else if (k.equals("hell")) hell(i + 1 - hell());
         else if (k.equals("farbe")) { if (Farbe.setze(this, i)) Punkt.fenster(this); else liste.status(getString(R.string.no_permission)); }
         else if (k.equals("zeit")) putSys(android.provider.Settings.System.SCREEN_OFF_TIMEOUT, ZEIT[i]);
         else { p(this).edit().putInt(k, i).apply(); Warm.auto(this); }

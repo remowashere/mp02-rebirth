@@ -434,4 +434,6 @@
     </string-array>
     <string name="system">System</string>
     <string name="system_sub">WLAN, Bluetooth, Datum, Sprache</string>
+    <string name="language">Sprache</string>
+    <string-array name="sprachen"><item>Deutsch</item><item>English</item></string-array>
 </resources>
