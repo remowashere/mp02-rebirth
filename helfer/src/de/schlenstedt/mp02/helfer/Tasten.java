@@ -79,6 +79,7 @@ public class Tasten extends AccessibilityService {
     };
 
     @Override protected void onServiceConnected() {
+        Uhrzeit.start(this);
         registerReceiver(akku, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         registerReceiver(an, new IntentFilter(Intent.ACTION_SCREEN_ON));
         ohr = new Ohr(this);
