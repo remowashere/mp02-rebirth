@@ -154,21 +154,7 @@ public class Start extends Activity {
         try { tm.listen(funk, was); } catch (Exception ignored) { }
     }
 
-    /** Einmalig: Systemhintergrund schwarz, damit beim App-Wechsel nirgends ein heller Hintergrund aufblitzt. */
-    void schwarzerHintergrund() {
-        if (getSharedPreferences("start", MODE_PRIVATE).getBoolean("hgSchwarz", false)) return;
-        new Thread(() -> {
-            try {
-                android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.RGB_565);
-                bm.eraseColor(0xff000000);
-                android.app.WallpaperManager.getInstance(this).setBitmap(bm);
-                getSharedPreferences("start", MODE_PRIVATE).edit().putBoolean("hgSchwarz", true).apply();
-            } catch (Exception ignored) { }
-        }).start();
-    }
-
     @Override protected void onCreate(Bundle b) {
-        schwarzerHintergrund();
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         Punkt.fenster(this);
