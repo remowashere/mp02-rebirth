@@ -12,7 +12,7 @@ final class Sprache {
     static final String[] TAGS = {"de-DE", "en-GB"};
 
     static int aktuell() {
-        String l = Locale.getDefault().getLanguage();
+        String l = android.content.res.Resources.getSystem().getConfiguration().getLocales().get(0).getLanguage();
         return "de".equals(l) ? 0 : 1;
     }
 
