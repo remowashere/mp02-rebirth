@@ -154,7 +154,21 @@ public class Start extends Activity {
         try { tm.listen(funk, was); } catch (Exception ignored) { }
     }
 
+    /** Einmalig: Systemhintergrund schwarz, damit beim App-Wechsel nirgends ein heller Hintergrund aufblitzt. */
+    void schwarzerHintergrund() {
+        if (getSharedPreferences("start", MODE_PRIVATE).getBoolean("hgSchwarz", false)) return;
+        new Thread(() -> {
+            try {
+                android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.RGB_565);
+                bm.eraseColor(0xff000000);
+                android.app.WallpaperManager.getInstance(this).setBitmap(bm);
+                getSharedPreferences("start", MODE_PRIVATE).edit().putBoolean("hgSchwarz", true).apply();
+            } catch (Exception ignored) { }
+        }).start();
+    }
+
     @Override protected void onCreate(Bundle b) {
+        schwarzerHintergrund();
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         Punkt.fenster(this);
@@ -316,7 +330,7 @@ public class Start extends Activity {
             boolean w = wm.isWifiEnabled();
             it.add(new Punkt.Item(getString(w ? R.string.wifi_on : R.string.wifi_off), w ? AUS : AN, "wlan"));
         }
-        if (start(HELFER) != null) it.add(new Punkt.Item(getString(R.string.helper), getString(R.string.helper_sub), "helfer"));
+        if (start(HELFER) != null) it.add(new Punkt.Item(getString(R.string.helper), null, "helfer"));
         Punkt.Item jetzt = liste.current();
         Object vorher = anfang || jetzt == null ? "akku" : jetzt.tag; // Original: Fokus startet auf der Batterie
         int sel = 0;
@@ -751,7 +765,9 @@ public class Start extends Activity {
             Date jetzt = new Date();
             p.setColor(Punkt.FG);
             p.setTextSize(77 * k);
-            String t = zeit(jetzt);
+            // Uhr noch nicht gestellt (nach dem Start ohne Netz steht sie auf 1970/2018): Striche statt 00:00
+            boolean gestellt = jetzt.getTime() > 1704067200000L;
+            String t = gestellt ? zeit(jetzt) : "--:--";
             c.drawText(t, 5 * k, 120 * k, p);
             float rechts = 5 * k + p.measureText(t);
             if (!DateFormat.is24HourFormat(getContext())) {
@@ -761,8 +777,7 @@ public class Start extends Activity {
             }
             p.setTextSize(24 * k);
             float dx = Math.max(225 * k, rechts + 12 * k);
-            c.drawText(wochentag(jetzt), dx, 87 * k, p);
-            c.drawText(datum(jetzt), dx, 119 * k, p);
+            if (gestellt) { c.drawText(wochentag(jetzt), dx, 87 * k, p); c.drawText(datum(jetzt), dx, 119 * k, p); }
             p.setTextSize(Punkt.ROW_T * k); p.setColor(Punkt.DIM);
             float y = 162 * k;
             for (String s : zeilen()) {

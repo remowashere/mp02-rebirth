@@ -45,16 +45,17 @@ public class Einstellungen extends Activity {
             it.add(new Punkt.Item(getString(R.string.warm_light), wm[Warm.modus(this)], Warm.MODUS));
             it.add(new Punkt.Item(getString(R.string.screen_off_after), getString(R.string.seconds, zeit() / 1000), "zeit"));
             it.add(new Punkt.Item(getString(R.string.silent_in_status_menu), getString(sys("vibrate_when_ringing", 0) == 1 ? R.string.with_vibration : R.string.fully_silent), "lautlos"));
+            it.add(new Punkt.Item(getString(R.string.lock_sound), sys("lockscreen_sounds_enabled", 1) == 1 ? getString(R.string.on) : aus, "sperrton"));
             it.add(new Punkt.Item(getString(R.string.quiet_mode), Ruhe.on(this) ? getString(R.string.quiet_mode_on) : aus, "ruhe"));
             android.app.AlarmManager.AlarmClockInfo next = ((android.app.AlarmManager) getSystemService(ALARM_SERVICE)).getNextAlarmClock();
             // nur fuer Punkts Uhr: unser eigener Wecker kennt „Ausschalten“ im Menue des Weckers
             boolean punktUhr = next != null && next.getShowIntent() != null && "com.android.deskclock".equals(next.getShowIntent().getCreatorPackage());
             if (punktUhr && next.getTriggerTime() - System.currentTimeMillis() < 24 * 3600000L)
                 it.add(new Punkt.Item(getString(R.string.skip_next_alarm), getString(R.string.time_oclock, new java.text.SimpleDateFormat("EEEE, HH:mm", java.util.Locale.getDefault()).format(new java.util.Date(next.getTriggerTime()))), "wecker"));
-            it.add(new Punkt.Item(getString(R.string.calls), getString(R.string.calls_sub), "s1"));
-            it.add(new Punkt.Item(getString(R.string.more), getString(R.string.more_sub), "s2"));
+            it.add(new Punkt.Item(getString(R.string.calls), null, "s1"));
+            it.add(new Punkt.Item(getString(R.string.more), null, "s2"));
             it.add(new Punkt.Item(getString(R.string.key_help), Punkt.hinweiseAn(this) ? getString(R.string.key_help_on) : aus, "hilfe"));
-            it.add(new Punkt.Item(getString(R.string.system), getString(R.string.system_sub), "sys"));
+            it.add(new Punkt.Item(getString(R.string.system), null, "sys"));
         } else if (seite == KUERZEL) {
             String[] bereiche = Kuerzel.bereiche(this);
             for (int i = 0; i < bereiche.length; i++) it.add(new Punkt.Item(bereiche[i], null, "b" + i));
@@ -68,13 +69,13 @@ public class Einstellungen extends Activity {
         } else {
             it.add(new Punkt.Item(getString(R.string.brightness_by_time), get(this, HELL_AUTO) ? getString(R.string.brightness_by_time_on) : aus, HELL_AUTO));
             if (Warm.modus(this) != 0) it.add(new Punkt.Item(getString(R.string.warmth), ws[Warm.staerke(this)], Warm.STAERKE));
-            it.add(new Punkt.Item(getString(R.string.gentle_wake), getString(R.string.gentle_wake_sub), "wecker_einst"));
-            it.add(new Punkt.Item(getString(R.string.bedtime), getString(R.string.bedtime_sub), "wecker_schlaf"));
+            it.add(new Punkt.Item(getString(R.string.gentle_wake), null, "wecker_einst"));
+            it.add(new Punkt.Item(getString(R.string.bedtime), null, "wecker_schlaf"));
             it.add(new Punkt.Item(getString(R.string.charge_hint), get(this, LADEN) ? getString(R.string.charge_hint_on) : aus, LADEN));
             it.add(new Punkt.Item(getString(R.string.menu_sounds), sys("sound_effects_enabled", 1) == 1 ? getString(R.string.menu_sounds_on) : aus, "menuton"));
             it.add(new Punkt.Item(getString(R.string.lock_sounds), sys("lockscreen_sounds_enabled", 1) == 1 ? getString(R.string.on) : aus, "sperrton"));
             it.add(new Punkt.Item(getString(R.string.sensor_home), getString(get(this, Sensorruhe.KEY) ? R.string.sensor_locked : R.string.sensor_normal), Sensorruhe.KEY));
-            it.add(new Punkt.Item(getString(R.string.backup_sms), getString(R.string.backup_sms_sub), "sms"));
+            it.add(new Punkt.Item(getString(R.string.backup_sms), null, "sms"));
         }
         liste.set(it, Math.max(0, Math.min(sel, it.size() - 1)));
         liste.hint = seite == KUERZEL ? getString(R.string.hint_dot_opens) : seite == TELEFON ? getString(R.string.hint_answer_long) : ""; // nur Tastenhinweise
@@ -158,6 +159,7 @@ public class Einstellungen extends Activity {
                     return true;
                 }
                 if (k.equals("zeit")) zeit(1);
+                else if (k.equals("sperrton")) putSys("lockscreen_sounds_enabled", sys("lockscreen_sounds_enabled", 1) == 1 ? 0 : 1);
                 else if (k.equals("lautlos")) putSys("vibrate_when_ringing", sys("vibrate_when_ringing", 0) == 1 ? 0 : 1);
                 else if (k.equals("farbe")) {
                     if (Farbe.setze(this, (Farbe.modus(this) + 1) % 3)) { Punkt.fenster(this); liste.invalidate(); }

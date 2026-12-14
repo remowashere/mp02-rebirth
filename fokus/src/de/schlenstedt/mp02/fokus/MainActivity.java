@@ -120,9 +120,9 @@ public class MainActivity extends Activity {
         it.add(new Punkt.Item(getString(R.string.breathe), getString(R.string.breaths_per_min, rate), null));
         it.add(new Punkt.Item(getString(R.string.meditation_n, 10)));
         it.add(new Punkt.Item(getString(R.string.meditation_n, 20)));
-        it.add(new Punkt.Item(getString(R.string.pomodoro), getString(R.string.pomodoro_sub), null));
+        it.add(new Punkt.Item(getString(R.string.pomodoro), null, null));
         it.add(new Punkt.Item(getString(R.string.own_time), getString(R.string.own_time_sub, custom), null));
-        it.add(new Punkt.Item(getString(R.string.soundscapes), Klang.laeuft != null ? getString(R.string.playing_name, Klang.name(new java.io.File(Klang.laeuft))) : getString(R.string.soundscapes_sub), null));
+        it.add(new Punkt.Item(getString(R.string.soundscapes), Klang.laeuft != null ? getString(R.string.playing_name, Klang.name(new java.io.File(Klang.laeuft))) : null, null));
         liste.set(it, select);
         liste.hint = "";
     }

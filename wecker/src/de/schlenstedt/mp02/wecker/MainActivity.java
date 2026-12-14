@@ -180,7 +180,7 @@ public class MainActivity extends Activity {
         it.add(new Punkt.Item(getString(R.string.timer), ende > jetzt ? getString(R.string.running_until, new SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(new Date(ende))) : null, "timer"));
         it.add(new Punkt.Item(getString(R.string.stopwatch), gross.laeuft() ? getString(R.string.running) : null, "uhr"));
         it.add(new Punkt.Item(getString(R.string.bedtime), Schlaf.an(this) ? getString(R.string.bedtime_on_weekdays, Schlaf.hm(Schlaf.bett(this, false)), Schlaf.hm(Schlaf.auf(this, false))) : getString(R.string.off), "schlaf"));
-        it.add(new Punkt.Item(getString(R.string.settings), getString(R.string.settings_sub), "einst"));
+        it.add(new Punkt.Item(getString(R.string.settings), null, "einst"));
         liste.set(it, selHaupt);
         liste.hint = "";
         zeige(HAUPT);
