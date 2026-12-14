@@ -127,7 +127,7 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { laden(); }
 
-    void sag(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+    void sag(String s) { Punkt.toast(this, s); }
 
     // ---------- Daten ----------
 

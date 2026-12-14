@@ -283,4 +283,19 @@ public final class Punkt {
             }
         }
     }
+
+    /** Kurze Meldung im Punkt-Look (statt Androids grauer Blase): volle Breite unten, Punkt-Farben. */
+    public static void toast(Context c, CharSequence text) {
+        try {
+            float k = scale(c);
+            android.widget.TextView v = new android.widget.TextView(c);
+            v.setText(text); v.setTextColor(FG); v.setBackgroundColor(BG); v.setTypeface(FONT);
+            v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ROW_T * k);
+            v.setPadding((int) (ROW_X * k), (int) (8 * k), (int) (6 * k), (int) (10 * k));
+            android.widget.Toast t = new android.widget.Toast(c.getApplicationContext());
+            t.setView(v); t.setDuration(android.widget.Toast.LENGTH_SHORT);
+            t.setGravity(android.view.Gravity.BOTTOM | android.view.Gravity.FILL_HORIZONTAL, 0, 0);
+            t.show();
+        } catch (Exception ignored) { }
+    }
 }

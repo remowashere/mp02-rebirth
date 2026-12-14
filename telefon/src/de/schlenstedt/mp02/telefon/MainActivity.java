@@ -98,19 +98,19 @@ public class MainActivity extends Activity {
         if (n == null || n.trim().isEmpty()) return;
         try {
             ((TelecomManager) c.getSystemService(Context.TELECOM_SERVICE)).placeCall(Uri.fromParts("tel", n.trim(), null), new Bundle());
-        } catch (Exception e) { Toast.makeText(c, c.getString(R.string.calling_not_allowed), Toast.LENGTH_SHORT).show(); }
+        } catch (Exception e) { Punkt.toast(c, c.getString(R.string.calling_not_allowed)); }
     }
 
     static void sms(Context c, String n) {
         if (!Apps.starte(c, new Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", n == null ? "" : n, null)), Apps.NACHRICHTEN))
-            Toast.makeText(c, c.getString(R.string.no_messages_app), Toast.LENGTH_SHORT).show();
+            Punkt.toast(c, c.getString(R.string.no_messages_app));
     }
 
     static void sichern(Context c, String n, boolean neu) {
         Intent i = neu ? new Intent(Intent.ACTION_INSERT, ContactsContract.Contacts.CONTENT_URI)
             : new Intent(Intent.ACTION_INSERT_OR_EDIT).setType(ContactsContract.Contacts.CONTENT_ITEM_TYPE);
         if (!Apps.starte(c, i.putExtra(ContactsContract.Intents.Insert.PHONE, n), Apps.KONTAKTE))
-            Toast.makeText(c, c.getString(R.string.no_contacts_app), Toast.LENGTH_SHORT).show();
+            Punkt.toast(c, c.getString(R.string.no_contacts_app));
     }
 
     /** Kontakt zur Nummer: {Name, Lookup-Uri} oder null. PhoneLookup vergleicht Nummern tolerant (+49 170… = 0170…). */
@@ -264,9 +264,9 @@ public class MainActivity extends Activity {
                 StringBuilder s = new StringBuilder();
                 for (long[] a : offen.anrufe) s.append(s.length() > 0 ? "," : "").append(a[0]);
                 getContentResolver().delete(CallLog.Calls.CONTENT_URI, CallLog.Calls._ID + " IN (" + s + ")", null);
-                Toast.makeText(this, getString(R.string.deleted_from_log), Toast.LENGTH_SHORT).show();
+                Punkt.toast(this, getString(R.string.deleted_from_log));
             }
-        } catch (Exception x) { Toast.makeText(this, getString(R.string.delete_not_allowed), Toast.LENGTH_SHORT).show(); }
+        } catch (Exception x) { Punkt.toast(this, getString(R.string.delete_not_allowed)); }
         offen = null;
         selListe = -1;
         modus = LISTE;
@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
         else if (SPEICHERN.equals(tag)) zeige(SICHERN);
         else if (NEU.equals(tag) || VORHANDEN.equals(tag)) { sichern(this, offen.nummer, NEU.equals(tag)); zeige(OPTIONEN); }
         else if (ANZEIGEN.equals(tag)) {
-            if (!Apps.starte(this, new Intent(Intent.ACTION_VIEW, offen.kontakt), Apps.KONTAKTE)) Toast.makeText(this, getString(R.string.no_contacts_app), Toast.LENGTH_SHORT).show();
+            if (!Apps.starte(this, new Intent(Intent.ACTION_VIEW, offen.kontakt), Apps.KONTAKTE)) Punkt.toast(this, getString(R.string.no_contacts_app));
         }
         else if (LOESCHEN.equals(tag)) { if (modus == FRAGE) loeschen(); else { frageAlle = false; zeige(FRAGE); } }
         else if (NEIN.equals(tag)) zeige(frageAlle ? LISTE : OPTIONEN);

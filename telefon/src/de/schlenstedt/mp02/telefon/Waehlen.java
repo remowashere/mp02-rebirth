@@ -138,7 +138,7 @@ public class Waehlen extends Activity {
         String n = null;
         try { n = Settings.Global.getString(getContentResolver(), "mp02_kurz" + d); } catch (Exception ignored) { }
         if (n == null || n.isEmpty()) n = getSharedPreferences("kurzwahl", MODE_PRIVATE).getString("" + d, null);
-        if (n == null || n.isEmpty()) { Toast.makeText(this, getString(R.string.no_speed_dial, d), Toast.LENGTH_SHORT).show(); return; }
+        if (n == null || n.isEmpty()) { Punkt.toast(this, getString(R.string.no_speed_dial, d)); return; }
         nr.append(n);
         anrufen();
     }
