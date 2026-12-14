@@ -3,7 +3,8 @@
 > **This fork adds [Bold](bold/README.md)**, an alternative home screen with a six-slot app grid and five faces.
 > Everything else follows [moschle/mp02-rebirth](https://github.com/moschle/mp02-rebirth).
 >
-> ![Bold](bold/screens/faces.png)
+> ![Bold: five faces](bold/screens/faces.png)
+> ![Bold: app grid, options, index and search](bold/screens/grid.png)
 
 Replacement apps and fixes for the **Punkt MP02** (1st generation, Android 8.1) keypad phone.
 The goal: keep Punkt's design (layout, sounds, the dove), replace the buggy stock apps with lean ones,

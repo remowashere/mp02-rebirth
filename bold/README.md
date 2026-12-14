@@ -4,6 +4,7 @@
 drive with the number keys, and five faces for the idle screen.
 
 ![Five faces: Swiss, Instrument, Daily, Signature, Adaptive](screens/faces.png)
+![App grid, options, index and search](screens/grid.png)
 
 Bold is an alternative to **Start**, MP02 Rebirth's own launcher. Start stays
 close to Punkt's original home screen; Bold goes its own way. Both can be
