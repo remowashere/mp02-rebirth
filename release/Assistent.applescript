@@ -93,6 +93,9 @@ on einrichtung()
 	schritt(7, my tx("Schritt 8 von 8: Startbildschirm, Telefon und Nachrichten", "Step 8 of 8: Home screen, phone and messages"))
 	standardApps()
 
+	-- optional: Zugänge am Mac eintippen statt auf der Zifferntastatur
+	zugaenge()
+
 	schritt(8, my tx("Fertig", "Done"))
 	shq("rm -f " & quoted form of fortschrittDatei())
 	set zusatz to ""
@@ -271,6 +274,40 @@ on berechtigungen()
 		set end of notizen to my tx("• Die Tastensteuerung ließ sich nicht automatisch einschalten (Assistent später erneut starten).", "• Key control could not be turned on automatically (start the assistant again later).")
 	end if
 end berechtigungen
+
+-- Zugänge eingeben (optional): Apple-ID und App-Passwort für den Kalender, optional eine eigene CalDAV-Adresse.
+-- Das Passwort wird verdeckt eingegeben, nur im Speicher gehalten und per adb an den Empfänger Zugang der Kalender-App
+-- geschickt (nur die adb-Shell darf ihn aufrufen). Nichts davon wird auf dem Mac oder dem Telefon in eine Datei
+-- geschrieben oder protokolliert. Jeder Wert ist mit quoted form geschützt (keine Befehle durch Sonderzeichen).
+on zugaenge()
+	if shq("ta shell pm list packages " & pkgBasis & ".kalender | tr -d '\\r'") does not contain ("package:" & pkgBasis & ".kalender") then return
+	activate
+	try
+		set antwort to button returned of (display dialog my tx("Zugänge eingeben (optional)", "Enter accounts (optional)") & linefeed & linefeed & my tx("Kalender: Apple-ID und App-spezifisches Passwort hier am Mac eintippen, statt auf den Tasten des Telefons. Das Passwort legst du unter appleid.apple.com › Anmelden und Sicherheit › App-spezifische Passwörter an.", "Calendar: type your Apple ID and app-specific password here on the Mac instead of on the phone's keys. Create the password at appleid.apple.com › Sign-In and Security › App-Specific Passwords.") & linefeed & linefeed & my tx("Gespeichert wird nur in der Kalender-App auf dem Telefon.", "It is stored only in the calendar app on the phone.") buttons {my tx("Überspringen", "Skip"), my tx("Eingeben", "Enter")} default button 2 with title appTitel)
+	on error
+		return
+	end try
+	if antwort is not my tx("Eingeben", "Enter") then return
+	try
+		set nutzer to text returned of (display dialog my tx("Apple-ID (E-Mail-Adresse):", "Apple ID (email address):") default answer "" with title appTitel)
+		set kennwort to text returned of (display dialog my tx("App-spezifisches Passwort:", "App-specific password:") default answer "" with hidden answer with title appTitel)
+		set adresse to text returned of (display dialog my tx("CalDAV-Adresse (leer lassen für iCloud):", "CalDAV address (leave empty for iCloud):") default answer "" with title appTitel)
+	on error
+		return
+	end try
+	if nutzer is "" or kennwort is "" then return
+	set befehl to "am broadcast -n " & pkgBasis & ".kalender/ch.punkt.mp02.calendar.Zugang --es user " & quoted form of nutzer & " --es pass " & quoted form of kennwort
+	if adresse is not "" then set befehl to befehl & " --es url " & quoted form of adresse
+	-- über die Standardeingabe an die Telefon-Shell, nicht als adb-Argument
+	set ergebnis to shq("printf '%s\\n' " & quoted form of befehl & " | \"$A\" shell sh 2>/dev/null | tr -d '\\r'")
+	set befehl to ""
+	set kennwort to ""
+	if ergebnis contains "result=1" then
+		set end of notizen to my tx("• Kalender-Zugang ist auf dem Telefon; der Kalender gleicht ab, sobald Netz da ist.", "• Calendar account is on the phone; the calendar syncs as soon as there is a network.")
+	else
+		set end of notizen to my tx("• Kalender-Zugang kam nicht an. Am Telefon: Kalender öffnen und dort anmelden.", "• Calendar account did not arrive. On the phone: open Calendar and sign in there.")
+	end if
+end zugaenge
 
 on einstellungen()
 	gem("einstellungen_setzen >/dev/null 2>&1; true")

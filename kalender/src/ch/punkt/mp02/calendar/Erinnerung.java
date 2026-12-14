@@ -116,7 +116,7 @@ public class Erinnerung extends BroadcastReceiver {
         }).start();
     }
 
-    static final int JOB_ABGLEICH = 42, JOB_AENDERUNG = 43;
+    static final int JOB_ABGLEICH = 42, JOB_AENDERUNG = 43, JOB_SOFORT = 44;
 
     /**
      * Mit Androids Kalenderspeicher: gleicht der Sync-Adapter ab; die App plant nur die Erinnerungen neu,
@@ -140,6 +140,12 @@ public class Erinnerung extends BroadcastReceiver {
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
     }
 
+    /** Einmal abgleichen, sobald Netz da ist (nach neuen Zugangsdaten vom Rechner, s. Zugang). */
+    static void sofort(Context c) {
+        ((JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE)).schedule(new JobInfo.Builder(JOB_SOFORT, new ComponentName(c, Abgleich.class))
+            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setOverrideDeadline(10 * 60000L).build());
+    }
+
     public static class Abgleich extends JobService {
         @Override public boolean onStartJob(final JobParameters p) {
             if (p.getJobId() == JOB_AENDERUNG) {
@@ -147,7 +153,8 @@ public class Erinnerung extends BroadcastReceiver {
                 return true;
             }
             // nicht gleich nach dem Start (Lastspitze) und nicht mit falscher Uhr (Zeitfenster wuerde 2018 abgefragt)
-            if (android.os.SystemClock.elapsedRealtime() < 15 * 60000L || !uhrOk()) return false;
+            // (ausser dem einmaligen Abgleich gleich nach neuen Zugangsdaten vom Rechner)
+            if ((p.getJobId() != JOB_SOFORT && android.os.SystemClock.elapsedRealtime() < 15 * 60000L) || !uhrOk()) return false;
             new Thread(() -> { Sync.run(this); plan(this, Sync.load(this)); jobFinished(p, false); }).start();
             return true;
         }

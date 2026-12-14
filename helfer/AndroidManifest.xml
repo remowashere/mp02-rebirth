@@ -22,11 +22,11 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <permission android:name="de.schlenstedt.mp02.SCHLAF" android:protectionLevel="signature" />
     <application android:label="@string/app_name" android:allowBackup="false">
-        <activity android:name=".Einstellungen" android:label="Helfer" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:screenOrientation="nosensor">
+        <activity android:name=".Einstellungen" android:label="@string/app_name" android:theme="@style/Schwarz" android:screenOrientation="nosensor">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
         <!-- Ersteinrichtung am Telefon: eigener Eintrag im Menue; der Startbildschirm zeigt sie einmal von selbst -->
-        <activity android:name=".Ersteinrichtung" android:label="@string/setup_name" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:screenOrientation="nosensor">
+        <activity android:name=".Ersteinrichtung" android:label="@string/setup_name" android:theme="@style/Schwarz" android:screenOrientation="nosensor">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
         <service android:name=".Tasten" android:label="@string/app_name"

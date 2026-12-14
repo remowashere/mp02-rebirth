@@ -87,8 +87,7 @@ public class Start extends Activity {
         {"Tickets", "de.schlenstedt.mp02.tickets"},
         {"Codes", "de.schlenstedt.mp02.codes"},
         {"Claude", "de.schlenstedt.mp02.frage"},
-        {"Helfer", HELFER},
-        {"Einstellungen", SETTINGS}
+        {"Einstellungen", HELFER, SETTINGS}
     };
 
     int ansicht = RUHE;
@@ -273,7 +272,7 @@ public class Start extends Activity {
         return null;
     }
 
-    /** Feste Reihenfolge fuer die bekannten Apps, danach alle uebrigen alphabetisch (wie Punkts Menue). */
+    /** Nur die feste Liste; fremde Launcher-Apps (Punkts Musik, Galerie …) erscheinen nicht. */
     void menue() {
         PackageManager pm = getPackageManager();
         List<Punkt.Item> it = new ArrayList<>();
@@ -286,19 +285,6 @@ public class Start extends Activity {
             String p = paket(a);
             if (p != null) it.add(new Punkt.Item(j < namen.length ? namen[j] : a[0], null, pm.getLaunchIntentForPackage(p)));
         }
-        List<Punkt.Item> rest = new ArrayList<>();
-        try {
-            for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
-                ActivityInfo ai = r.activityInfo;
-                if (ai == null || bekannt.contains(ai.packageName)) continue;
-                CharSequence l = r.loadLabel(pm);
-                rest.add(new Punkt.Item(l == null ? ai.packageName : l.toString(), null,
-                    new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(ai.packageName, ai.name)));
-            }
-        } catch (Exception ignored) { }
-        final Collator abc = Collator.getInstance(Locale.getDefault());
-        Collections.sort(rest, (x, y) -> abc.compare(x.text, y.text));
-        it.addAll(rest);
         liste.set(it, menueSel);
     }
 

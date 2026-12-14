@@ -124,6 +124,23 @@ if frage "$(tx "Startbildschirm, Telefon und Nachrichten von MP02 Rebirth verwen
   fi
 fi
 
+schritt "$(tx "Zugaenge eingeben (optional)" "Enter accounts (optional)")"
+# Apple-ID und App-Passwort hier am Rechner tippen statt auf der Zifferntastatur. Das Passwort bleibt unsichtbar,
+# nichts wird gespeichert ausser in der Kalender-App auf dem Telefon (siehe zugang_senden in gemeinsam.sh).
+if adb shell pm list packages "$P.kalender" </dev/null | tr -d '\r' | grep -q "package:$P.kalender\$" \
+   && frage "$(tx "Kalender-Zugang (iCloud) jetzt hier eingeben?" "Enter the calendar account (iCloud) here now?")"; then
+  tx "  App-Passwort anlegen: appleid.apple.com › Anmelden und Sicherheit › App-spezifische Passwoerter" \
+     "  Create an app password: appleid.apple.com › Sign-In and Security › App-Specific Passwords"
+  read -r -p "  Apple-ID: " zu
+  read -r -s -p "  $(tx "App-Passwort (unsichtbar)" "App password (hidden)"): " zp; echo
+  read -r -p "  $(tx "CalDAV-Adresse (Enter = iCloud)" "CalDAV address (Enter = iCloud)"): " zurl
+  if [ -n "$zu" ] && [ -n "$zp" ]; then
+    if zugang_senden "$zu" "$zp" "$zurl"; then tx "  ok: Kalender gleicht jetzt ab" "  ok: calendar is syncing now"
+    else tx "  ✕ nicht angekommen – spaeter am Telefon: Kalender › Anmeldung" "  ✕ did not arrive – later on the phone: Calendar › sign-in"; fi
+  else tx "  uebersprungen" "  skipped"; fi
+  unset zu zp zurl
+fi
+
 echo; echo "${G}  $(tx "Fertig." "Done.")${A}"
 if [ "$MP02_SPRACHE" = de ]; then cat <<'TXT'
   Jetzt am Telefon: Die Ersteinrichtung folgt automatisch (Uhrzeit, WLAN, Zuhause,

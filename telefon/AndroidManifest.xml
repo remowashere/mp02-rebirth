@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <application android:label="@string/app_name" android:allowBackup="false"
-        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        android:theme="@style/Schwarz">
         <!-- Anrufliste (Startmenue, Anruftaste) -->
         <activity android:name=".MainActivity" android:screenOrientation="nosensor"
             android:launchMode="singleTask" android:windowSoftInputMode="stateHidden">

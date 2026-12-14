@@ -138,3 +138,16 @@ punkt_einschalten() {
   local o
   for o in $PUNKT_APPS com.qualcomm.qti.services.secureui; do adb shell pm enable "$o" </dev/null >/dev/null 2>&1; done
 }
+
+# Zugaenge vom Rechner (Schritt „Zugaenge eingeben“): Apple-ID und App-Passwort fuer den Kalender, optional eine eigene
+# CalDAV-Adresse (nur https). Geht per Broadcast an den Empfaenger Zugang der Kalender-App, den nur die adb-Shell
+# erreicht (Berechtigung DUMP). Die Werte stehen nur im Speicher: nichts wird auf dem Rechner oder dem Telefon in eine
+# Datei geschrieben oder protokolliert. Der Befehl geht ueber die Standardeingabe an die Telefon-Shell (nicht als
+# adb-Argument) und jeder Wert ist in einfache Anfuehrungszeichen gesetzt, damit kein Zeichen als Befehl wirkt.
+sq() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+zugang_senden() {
+  local c
+  c="am broadcast -n $P.kalender/ch.punkt.mp02.calendar.Zugang --es user $(sq "$1") --es pass $(sq "$2")"
+  [ -n "${3:-}" ] && c="$c --es url $(sq "$3")"
+  printf '%s\n' "$c" | adb shell sh 2>/dev/null | tr -d '\r' | grep -q 'result=1'
+}

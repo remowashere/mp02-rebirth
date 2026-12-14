@@ -148,6 +148,7 @@ public final class Punkt {
             int n = Math.max(0, Math.min(items.size() - 1, sel + d));
             if (n == sel) { hinweisZeigen(); return false; } // am Ende der Liste: Tastenhinweis noch einmal zeigen
             sel = n;
+            laufNeu();
             if (anim != null) anim.cancel();
             anim = ValueAnimator.ofFloat(d > 0 ? 1f : -1f, 0f);
             anim.setDuration(300);
@@ -183,6 +184,70 @@ public final class Punkt {
         /** Hinweis erneut kurz einblenden (z. B. bei Tastendruck, der nichts bewirkt). */
         public void hinweisZeigen() { if (tastenhilfe) { gezeigt = null; invalidate(); } }
 
+        // ---------- Unterzeile der ausgewaehlten Zeile: bis zu zwei Zeilen, der Rest laeuft langsam durch ----------
+        private String laufText; // Text, fuer den das Lauflicht gerade gilt
+        private float laufX;
+        private int laufRunden;
+        private long laufSeit;
+        private static final float LAUF_PX_S = 28f, LAUF_LUECKE = 40f;
+        private static final long LAUF_PAUSE = 1500, LAUF_TAKT = 50;
+        private final Runnable lauf = this::invalidate;
+
+        private void laufNeu() { laufText = null; laufX = 0; laufRunden = 0; removeCallbacks(lauf); }
+
+        /** Bildschirm an und Liste sichtbar? Sonst steht das Lauflicht (spart Akku). */
+        private boolean wach() {
+            if (getWindowVisibility() != VISIBLE || !isShown()) return false;
+            try { return ((android.os.PowerManager) getContext().getSystemService(Context.POWER_SERVICE)).isInteractive(); }
+            catch (Exception e) { return false; }
+        }
+
+        /** Teilt s in hoechstens zwei Zeilen der Breite b; die zweite enthaelt den ganzen Rest (evtl. zu breit). */
+        private static String[] zeilen(Paint p, String s, float b) {
+            if (p.measureText(s) <= b) return new String[]{s};
+            int n = Math.max(1, p.breakText(s, true, b, null));
+            int sp = s.lastIndexOf(' ', n);
+            if (sp > n / 3 && n < s.length()) n = sp; // am Wortende umbrechen
+            return new String[]{s.substring(0, n).trim(), s.substring(n).trim()};
+        }
+
+        private int subZeilen(float w) {
+            Item cur = current();
+            if (cur == null || cur.sub == null || cur.sub.isEmpty()) return 0;
+            Paint q = new Paint(p);
+            q.setTextSize(ROW_T * 0.8f * k);
+            return zeilen(q, cur.sub, w - ROW_X - 6).length;
+        }
+
+        private void unterzeile(Canvas c, String sub, float w, float y) {
+            p.setTextSize(ROW_T * 0.8f * k); p.setColor(DIM);
+            float b = w - ROW_X - 6;
+            String[] z = zeilen(p, sub, b);
+            c.drawText(z[0], ROW_X, y + 24 * k, p);
+            if (z.length < 2) return;
+            float y2 = y + 46 * k, tw = p.measureText(z[1]);
+            if (tw <= b) { c.drawText(z[1], ROW_X, y2, p); return; }
+            // zu lang auch fuer zwei Zeilen: zweite Zeile laeuft langsam nach links, zweimal, dann Ruhe am Anfang
+            if (!sub.equals(laufText)) { laufText = sub; laufX = 0; laufRunden = 0; laufSeit = android.os.SystemClock.uptimeMillis() + LAUF_PAUSE; }
+            long jetzt = android.os.SystemClock.uptimeMillis();
+            boolean laeuft = laufRunden < 2 && wach();
+            if (laeuft && jetzt > laufSeit) {
+                laufX += LAUF_PX_S * k * Math.min(200, jetzt - laufSeit) / 1000f;
+                laufSeit = jetzt;
+                if (laufX >= tw + LAUF_LUECKE * k) { laufX = 0; laufRunden++; laufSeit = jetzt + LAUF_PAUSE; }
+            }
+            c.save();
+            c.clipRect(ROW_X, y2 - 24 * k, ROW_X + b, y2 + 8 * k);
+            c.drawText(z[1], ROW_X - laufX, y2, p);
+            if (laufX > 0) c.drawText(z[1], ROW_X - laufX + tw + LAUF_LUECKE * k, y2, p);
+            c.restore();
+            removeCallbacks(lauf);
+            if (laufRunden < 2 && laeuft) postDelayed(lauf, jetzt < laufSeit ? laufSeit - jetzt : LAUF_TAKT);
+        }
+
+        @Override protected void onWindowVisibilityChanged(int v) { super.onWindowVisibilityChanged(v); if (v == VISIBLE) invalidate(); else removeCallbacks(lauf); }
+        @Override protected void onDetachedFromWindow() { removeCallbacks(lauf); super.onDetachedFromWindow(); }
+
         @Override protected void onDraw(Canvas c) {
             c.drawColor(BG);
             float w = getWidth();
@@ -199,13 +264,10 @@ public final class Punkt {
                     y = top + FOCUS_H * k * 0.74f;
                     p.setTextSize(FOCUS_T * k); p.setColor(FG);
                     c.drawText(fit(p, it.text, w - FOCUS_X - 6), FOCUS_X, y, p);
-                    if (it.sub != null && !it.sub.isEmpty()) {
-                        p.setTextSize(ROW_T * 0.8f * k); p.setColor(DIM);
-                        c.drawText(fit(p, it.sub, w - ROW_X - 6), ROW_X, y + 24 * k, p);
-                    }
+                    if (it.sub != null && !it.sub.isEmpty()) unterzeile(c, it.sub, w, y);
                     continue;
                 }
-                float subExtra = (current() != null && current().sub != null && !current().sub.isEmpty()) ? 22 * k : 0;
+                float subExtra = subZeilen(w) * 22 * k;
                 if (i < sel) y = top - (sel - i) * ROW_H * k + ROW_H * k * 0.72f;
                 else y = top + FOCUS_H * k + subExtra + (i - sel - 1) * ROW_H * k + ROW_H * k * 0.78f;
                 if (y < -ROW_H || y > getHeight() + ROW_H) continue;

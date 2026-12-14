@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Helper</string>
+    <string name="app_name">Settings</string>
     <string name="desc">Answer key, call volume, screen off at the ear, charging hint at 80 %</string>
     <string name="common_no_access">No access</string>
     <string name="common_no_gps">No GPS reception</string>
@@ -432,4 +432,6 @@
         <item>log in to AnkiWeb</item>
         <item>Dot switches</item>
     </string-array>
+    <string name="system">System</string>
+    <string name="system_sub">Wi-Fi, Bluetooth, date, language</string>
 </resources>

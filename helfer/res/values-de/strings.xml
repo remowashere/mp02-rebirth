@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Helfer</string>
+    <string name="app_name">Einstellungen</string>
     <string name="desc">Annehmen-Taste, Gesprächslautstärke, Bildschirm aus am Ohr · Ladehinweis bei 80 %</string>
     <string name="common_no_access">Kein Zugang</string>
     <string name="common_no_gps">Kein GPS-Empfang</string>
@@ -432,4 +432,6 @@
         <item>bei AnkiWeb anmelden</item>
         <item>Punkt schaltet um</item>
     </string-array>
+    <string name="system">System</string>
+    <string name="system_sub">WLAN, Bluetooth, Datum, Sprache</string>
 </resources>

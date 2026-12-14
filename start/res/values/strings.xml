@@ -26,7 +26,6 @@
         <item>Tickets</item>
         <item>Codes</item>
         <item>Claude</item>
-        <item>Helper</item>
         <item>Settings</item>
     </string-array>
     <string name="turn_on">Turn on</string>
@@ -49,7 +48,7 @@
     <string name="bluetooth_off">Bluetooth is off</string>
     <string name="wifi_on">Wi-Fi is on</string>
     <string name="wifi_off">Wi-Fi is off</string>
-    <string name="helper">Helper</string>
+    <string name="helper">Settings</string>
     <string name="helper_sub">Light, quiet mode, colors</string>
     <string name="not_available">Not available</string>
     <string name="alarm_at">Alarm at %1$s</string>

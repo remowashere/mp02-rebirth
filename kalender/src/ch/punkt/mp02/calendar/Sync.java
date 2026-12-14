@@ -102,7 +102,8 @@ final class Sync {
         SharedPreferences p = prefs(c);
         String auth = "Basic " + Base64.encodeToString((p.getString("user", "") + ":" + p.getString("pass", "")).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
         try {
-            String base = "https://caldav.icloud.com";
+            // ab Werk iCloud; eine eigene CalDAV-Adresse kommt nur vom Rechner (Zugang, nur https)
+            String base = p.getString("url", "https://caldav.icloud.com").replaceAll("/+$", "");
             String principal = href(dav("PROPFIND", base + "/", "0", auth,
                     "<d:propfind xmlns:d=\"DAV:\"><d:prop><d:current-user-principal/></d:prop></d:propfind>"), "current-user-principal");
             if (principal == null) return c.getString(R.string.login_failed);

@@ -16,7 +16,7 @@
         <item>Wecker</item>
         <item>Notizen</item>
         <item>Kalender</item>
-        <item>Karte</item>
+        <item>Karten</item>
         <item>Wetter</item>
         <item>Hören</item>
         <item>Listen</item>
@@ -26,7 +26,6 @@
         <item>Tickets</item>
         <item>Codes</item>
         <item>Claude</item>
-        <item>Helfer</item>
         <item>Einstellungen</item>
     </string-array>
     <string name="turn_on">Anschalten</string>
@@ -49,7 +48,7 @@
     <string name="bluetooth_off">Bluetooth ist aus</string>
     <string name="wifi_on">Wi-Fi ist an</string>
     <string name="wifi_off">Wi-Fi ist aus</string>
-    <string name="helper">Helfer</string>
+    <string name="helper">Einstellungen</string>
     <string name="helper_sub">Licht, Ruhemodus, Farben</string>
     <string name="not_available">Nicht verfügbar</string>
     <string name="alarm_at">Alarm um %1$s</string>
