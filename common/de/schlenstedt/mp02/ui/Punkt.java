@@ -76,8 +76,8 @@ public final class Punkt {
     public static String fit(Paint p, String s, float w) {
         if (s == null) return "";
         if (p.measureText(s) <= w) return s;
-        int n = p.breakText(s, true, Math.max(0, w - p.measureText("…")), null);
-        return s.substring(0, n) + "…";
+        int n = p.breakText(s, true, Math.max(0, w - p.measureText("..")), null);
+        return s.substring(0, n) + "..";
     }
 
     /** Eintrag: Text, optional eine zweite Zeile, die nur bei der ausgewaehlten Zeile erscheint. */

@@ -153,4 +153,5 @@
     <string name="bedtime_soon">Bedtime soon</string>
     <string name="bedtime_soon_text">At %1$s · time to wind down</string>
     <string name="delete_all_alarms_q">Delete all alarms?</string>
+    <string name="world_clock">World clock</string>
 </resources>

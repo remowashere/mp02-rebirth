@@ -177,6 +177,8 @@ public class MainActivity extends Activity {
         for (Plan.W x : Plan.laden(this)) if (x.an) { long t = Plan.naechste(x, jetzt); if (t < best) { best = t; naechster = x; } }
         it.add(new Punkt.Item(getString(R.string.alarm), naechster == null ? getString(R.string.no_alarm_on) : Plan.zeile(this, naechster), "wecker"));
         long ende = timerEnde();
+        // Weltuhr wie im Original (Punkts Weltuhr mit Karte, weiter aus der Punkt-Uhr)
+        it.add(new Punkt.Item(getString(R.string.world_clock), null, "welt"));
         it.add(new Punkt.Item(getString(R.string.timer), ende > jetzt ? getString(R.string.running_until, new SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(new Date(ende))) : null, "timer"));
         it.add(new Punkt.Item(getString(R.string.stopwatch), gross.laeuft() ? getString(R.string.running) : null, "uhr"));
         it.add(new Punkt.Item(getString(R.string.bedtime), Schlaf.an(this) ? getString(R.string.bedtime_on_weekdays, Schlaf.hm(Schlaf.bett(this, false)), Schlaf.hm(Schlaf.auf(this, false))) : getString(R.string.off), "schlaf"));
@@ -536,6 +538,7 @@ public class MainActivity extends Activity {
                         else { long d = Plan.sp(this).getLong("timerDauer", 300000) / 1000; stellen.start(getString(R.string.timer), new int[]{(int) (d / 3600), (int) (d / 60 % 60), (int) (d % 60)}, new int[]{23, 59, 59}, new String[]{getString(R.string.unit_h), getString(R.string.unit_min), getString(R.string.unit_s)}, 77, 2); }
                     } else if ("schlaf".equals(it.tag)) schlafenszeit(0);
                     else if ("einst".equals(it.tag)) einstellungen(0);
+                    else if ("welt".equals(it.tag)) { try { startActivity(new Intent().setClassName("com.android.deskclock", "com.android.deskclock.worldclock.WorldClockActivity")); } catch (Exception ex) { Punkt.toast(this, getString(R.string.world_clock)); } }
                     else { uhrZeigen = true; zeige(GROSS); }
                 } else if (modus == WECKER) {
                     selWecker = liste.selected();
