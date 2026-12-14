@@ -27,7 +27,7 @@ import java.util.Calendar;
 public class Schlaf extends BroadcastReceiver {
     // Einstellungen (SharedPreferences "wecker")
     static final String AN = "sz_an", WT_BETT = "sz_wt_bett", WT_AUF = "sz_wt_auf", WE_BETT = "sz_we_bett", WE_AUF = "sz_we_auf",
-        WECKEN = "sz_wecken", VORHER = "sz_vorher", FUNK = "sz_funk", DIMMEN = "sz_dimmen", EINSCHLAFEN = "sz_einschlafen",
+        WECKEN = "sz_wecken", WECKEN_WE = "sz_wecken_we", VORHER = "sz_vorher", FUNK = "sz_funk", DIMMEN = "sz_dimmen", EINSCHLAFEN = "sz_einschlafen",
         EINSCHLAFEN_MIN = "sz_einschlafen_min", AKTIV = "sz_aktiv", DND_VORHER = "sz_dnd_vorher", GUTEN_MORGEN = "guten_morgen";
     // Namen der Einschlaf-Arten (nichts, Klangraum, Hoerbuch): R.array.fall_asleep_names
     static final int[] EINSCHLAFEN_MINUTEN = {15, 30, 45, 60};
@@ -37,6 +37,12 @@ public class Schlaf extends BroadcastReceiver {
     static SharedPreferences sp(Context c) { return Plan.sp(c); }
     static boolean an(Context c) { return sp(c).getBoolean(AN, false); }
     static boolean opt(Context c, String k) { return sp(c).getBoolean(k, !k.equals(FUNK)); } // Funk aus ist ab Werk aus, alles andere an
+    /** Wecker zur Aufwachzeit, getrennt fuer Mo–Fr und Sa–So; massgeblich ist der Tag des Aufwachens. */
+    static boolean wecken(Context c, long auf) {
+        Calendar k = Calendar.getInstance(); k.setTimeInMillis(auf);
+        int t = k.get(Calendar.DAY_OF_WEEK);
+        return opt(c, t == Calendar.SATURDAY || t == Calendar.SUNDAY ? WECKEN_WE : WECKEN);
+    }
     static int bett(Context c, boolean wochenende) { return sp(c).getInt(wochenende ? WE_BETT : WT_BETT, wochenende ? 23 * 60 + 30 : 22 * 60 + 30); }
     static int auf(Context c, boolean wochenende) { return sp(c).getInt(wochenende ? WE_AUF : WT_AUF, wochenende ? 8 * 60 : 6 * 60 + 30); }
 
@@ -66,9 +72,9 @@ public class Schlaf extends BroadcastReceiver {
 
     /** Weckzeit fuer Plan: naechstes Aufwachen, wenn Schlafenszeit und deren Wecker an sind. */
     static long weckzeit(Context c, long jetzt) {
-        if (!an(c) || !opt(c, WECKEN)) return Long.MAX_VALUE;
+        if (!an(c)) return Long.MAX_VALUE;
         long[] n = nacht(c, jetzt);
-        return n == null ? Long.MAX_VALUE : n[2];
+        return n == null || !wecken(c, n[2]) ? Long.MAX_VALUE : n[2];
     }
 
     static PendingIntent pi(Context c, String was) {
@@ -101,7 +107,7 @@ public class Schlaf extends BroadcastReceiver {
         else if ("auf".equals(was)) {
             ende(c, true);
             // Ohne Wecker: „Guten Morgen“ liegt bereit und erscheint beim ersten Einschalten des Bildschirms (Bildschirm bleibt aus)
-            if (!opt(c, WECKEN) && opt(c, GUTEN_MORGEN))
+            if (!wecken(c, System.currentTimeMillis()) && opt(c, GUTEN_MORGEN))
                 try { c.startActivity(new Intent(c, GutenMorgen.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
         }
         planen(c);

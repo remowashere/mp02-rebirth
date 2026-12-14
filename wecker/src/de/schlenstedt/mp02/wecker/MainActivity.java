@@ -361,7 +361,6 @@ public class MainActivity extends Activity {
         it.add(new Punkt.Item(getString(R.string.bedtime), an ? getString(R.string.bedtime_on) : aus, Schlaf.AN));
         it.add(new Punkt.Item(getString(R.string.mon_fri), getString(R.string.bed_wake, Schlaf.hm(Schlaf.bett(this, false)), Schlaf.hm(Schlaf.auf(this, false))), "wt"));
         it.add(new Punkt.Item(getString(R.string.sat_sun), getString(R.string.bed_wake, Schlaf.hm(Schlaf.bett(this, true)), Schlaf.hm(Schlaf.auf(this, true))), "we"));
-        it.add(new Punkt.Item(getString(R.string.alarm_at_wake), getString(Schlaf.opt(this, Schlaf.WECKEN) ? R.string.alarm_at_wake_on : R.string.alarm_at_wake_off), Schlaf.WECKEN));
         it.add(new Punkt.Item(getString(R.string.reminder), Schlaf.opt(this, Schlaf.VORHER) ? getString(R.string.reminder_on) : aus, Schlaf.VORHER));
         it.add(new Punkt.Item(getString(R.string.wifi_data_off), Schlaf.opt(this, Schlaf.FUNK) ? getString(R.string.wifi_data_off_on) : aus, Schlaf.FUNK));
         it.add(new Punkt.Item(getString(R.string.screen_dark_warm), Schlaf.opt(this, Schlaf.DIMMEN) ? getString(R.string.screen_dark_warm_on) : aus, Schlaf.DIMMEN));
@@ -393,7 +392,10 @@ public class MainActivity extends Activity {
         List<Punkt.Item> it = new ArrayList<>();
         it.add(new Punkt.Item(getString(R.string.go_to_bed), Schlaf.hm(Schlaf.bett(this, we)), "bett"));
         it.add(new Punkt.Item(getString(R.string.wake_up), Schlaf.hm(Schlaf.auf(this, we)), "auf"));
+        final String wk = we ? Schlaf.WECKEN_WE : Schlaf.WECKEN;
+        it.add(new Punkt.Item(getString(R.string.alarm), getString(Schlaf.opt(this, wk) ? R.string.on : R.string.off), wk));
         menueMit(getString(we ? R.string.sat_sun : R.string.mon_fri), it, sel, x -> {
+            if (x.equals(wk)) { umschalten(wk); Plan.planen(this); schlafZeiten(we, 2); return; }
             int v = x.equals("bett") ? Schlaf.bett(this, we) : Schlaf.auf(this, we);
             int zweck = (x.equals("bett") ? 3 : 4) + (we ? 2 : 0);
             stellen.start(getString(x.equals("bett") ? R.string.go_to_bed : R.string.wake_up), new int[]{v / 60, v % 60}, new int[]{23, 59}, new String[]{"", ""}, 75, zweck);
@@ -597,14 +599,13 @@ public class MainActivity extends Activity {
 
         @Override protected void onDraw(Canvas c) {
             c.drawColor(Punkt.BG);
-            p.setTextSize(Punkt.ROW_T * k); p.setColor(Punkt.DIM);
-            c.drawText(kopf, Punkt.ROW_X, 36 * k, p);
+            // wie Punkts „Neuer Alarm“: nur die Zahlen, mittig, aktives Feld weiss, kein Titel, keine Linie
             float g = groesse * k;
             p.setTextSize(g);
             StringBuilder alles = new StringBuilder();
             for (int i = 0; i < wert.length; i++) alles.append(i > 0 ? ":" : "").append(zwei(wert[i]));
             while (p.measureText(alles.toString()) > getWidth() - 10 && g > 30) { g -= 3; p.setTextSize(g); }
-            float x = Punkt.FOCUS_X, y = getHeight() / 2f + g * 0.35f;
+            float x = (getWidth() - p.measureText(alles.toString())) / 2f, y = getHeight() / 2f + g * 0.35f;
             for (int i = 0; i < wert.length; i++) {
                 if (i > 0) { p.setTextSize(g); p.setColor(Punkt.DIM); c.drawText(":", x, y, p); x += p.measureText(":"); }
                 String s = zwei(wert[i]);
@@ -612,15 +613,16 @@ public class MainActivity extends Activity {
                 float sw = p.measureText(s);
                 p.setColor(i == feld ? Punkt.FG : Punkt.DIM);
                 c.drawText(s, x, y, p);
-                if (i == feld) c.drawRect(x, y + 8 * k, x + sw, y + 11 * k, p);
                 if (!namen[i].isEmpty()) {
                     p.setTextSize(Punkt.ROW_T * k);
                     c.drawText(namen[i], x + (sw - p.measureText(namen[i])) / 2, y - g * 0.8f, p);
                 }
                 x += sw;
             }
-            p.setTextSize(15 * k); p.setColor(Punkt.DIM);
-            c.drawText(Punkt.fit(p, getString(R.string.hint_set_time), getWidth() - 10), 5, getHeight() - 5 * k, p);
+            if (Punkt.hinweiseAn(getContext())) {
+                p.setTextSize(15 * k); p.setColor(Punkt.DIM);
+                c.drawText(Punkt.fit(p, getString(R.string.hint_set_time), getWidth() - 10), 5, getHeight() - 5 * k, p);
+            }
         }
     }
 
