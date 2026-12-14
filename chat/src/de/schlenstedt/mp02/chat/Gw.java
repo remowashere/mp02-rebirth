@@ -52,7 +52,7 @@ final class Gw {
         }
         String u = p.getString("url", ""), t = p.getString("token", "");
         if (u.endsWith("/")) u = u.substring(0, u.length() - 1);
-        if (!(u.startsWith("https://") || u.startsWith("http://")) || t.isEmpty()) return null;
+        if (!u.startsWith("https://") || t.isEmpty()) return null; // nur HTTPS (Klartext ist im Manifest aus)
         return new Gw(u, t, p.getString("cf_id", ""), p.getString("cf_secret", ""));
     }
 
