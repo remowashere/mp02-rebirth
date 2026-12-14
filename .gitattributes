@@ -1,0 +1,3 @@
+# Fork: README.md is Bold's front page; keep ours when merging upstream
+# (needs once: git config merge.ours.driver true)
+README.md merge=ours
