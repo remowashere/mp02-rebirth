@@ -71,7 +71,8 @@ final class Farbe {
             } else if (orig.exists()) {
                 Bitmap b = BitmapFactory.decodeFile(orig.getPath());
                 if (b != null) w.setBitmap(b); // unlesbar: Bild lieber stehen lassen als Punkts Hintergrund loeschen
-            }
+            } else w.clear(); // keine Sicherung (Hintergrund kam von anderswo schwarz): Punkts eigenes Bild aus dem System
+
         } catch (Exception ignored) { }
     }
 }
