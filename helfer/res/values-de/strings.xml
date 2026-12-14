@@ -41,7 +41,7 @@
     <string name="quiet_mode_on">an · Daten, WLAN, Bluetooth aus</string>
     <string name="skip_next_alarm">Nächsten Wecker auslassen</string>
     <string name="time_oclock">%1$s Uhr</string>
-    <string name="calls">Telefonieren</string>
+    <string name="calls">Anrufe</string>
     <string name="calls_sub">Annehmen, Ohr, Ruhemodus</string>
     <string name="more">Weitere</string>
     <string name="more_sub">Wecken, Laden, Töne, SMS sichern</string>
@@ -439,4 +439,14 @@
     <string name="display">Anzeige</string>
     <string name="sounds">Töne</string>
     <string name="alarms">Wecker</string>
+    <string name="og_network">Konnektivität</string>
+    <string name="og_datetime">Datum und Zeit</string>
+    <string name="og_preferences">Präferenzen</string>
+    <string name="og_apps">Anwendungen</string>
+    <string name="og_voicemail">Voicemail</string>
+    <string name="og_security">Sicherheit</string>
+    <string name="og_developer">Entwickleroptionen</string>
+    <string name="og_about">Über</string>
+    <string name="og_reset">Zurücksetzen</string>
+    <string name="og_more">Weitere von Punkt</string>
 </resources>

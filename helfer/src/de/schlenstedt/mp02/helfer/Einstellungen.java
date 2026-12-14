@@ -42,15 +42,21 @@ public class Einstellungen extends Activity {
         String[] wm = getResources().getStringArray(R.array.warm_modi), ws = getResources().getStringArray(R.array.warm_staerken);
         String aus = getString(R.string.off);
         if (seite == HAUPT) {
-            // Gruppen wie in Punkts Einstellungen: oben die Bereiche, unten Sprache und System
-            it.add(new Punkt.Item(getString(R.string.display), null, "s4"));
+            // Aufbau wie Punkts Einstellungen; eigene Bereiche dazwischen, Punkts Seiten oeffnen direkt
+            it.add(new Punkt.Item(getString(R.string.og_network), null, "og:Settings$NetworkDashboardActivity"));
+            it.add(new Punkt.Item(getString(R.string.og_datetime), null, "og:Settings$DatetimeDashboardActivity"));
+            it.add(new Punkt.Item(getString(R.string.og_preferences), null, "s4"));
             it.add(new Punkt.Item(getString(R.string.sounds), null, "s5"));
             it.add(new Punkt.Item(getString(R.string.quiet_mode), Ruhe.on(this) ? getString(R.string.on) : aus, "ruhe"));
-            it.add(new Punkt.Item(getString(R.string.calls), null, "s1"));
             it.add(new Punkt.Item(getString(R.string.alarms), null, "s6"));
+            it.add(new Punkt.Item(getString(R.string.og_apps), null, "og:Settings$ApplicationsDashboardActivity"));
+            it.add(new Punkt.Item(getString(R.string.calls), null, "s1"));
+            it.add(new Punkt.Item(getString(R.string.og_voicemail), null, "og:MpVoicemailSettingsActivity"));
+            it.add(new Punkt.Item(getString(R.string.og_security), null, "og:Settings$SecurityDashboardActivity"));
             it.add(new Punkt.Item(getString(R.string.more), null, "s2"));
-            it.add(new Punkt.Item(getString(R.string.language), getResources().getStringArray(R.array.sprachen)[Sprache.aktuell()], "sprache"));
-            it.add(new Punkt.Item(getString(R.string.system), null, "sys"));
+            it.add(new Punkt.Item(getString(R.string.og_developer), null, "og:Settings$DevelopmentSettingsActivity"));
+            it.add(new Punkt.Item(getString(R.string.og_about), null, "og:Settings$AboutDashboardActivity"));
+            it.add(new Punkt.Item(getString(R.string.og_reset), null, "og:Settings$MpResetDashboardActivity"));
         } else if (seite == ANZEIGE) {
             it.add(new Punkt.Item(getString(R.string.brightness), getString(R.string.brightness_of_5, hell()), "hell"));
             it.add(new Punkt.Item(getString(R.string.brightness_by_time), get(this, HELL_AUTO) ? getString(R.string.on) : aus, HELL_AUTO));
@@ -58,10 +64,13 @@ public class Einstellungen extends Activity {
             it.add(new Punkt.Item(getString(R.string.colors), getResources().getStringArray(R.array.farbe_namen)[Farbe.modus(this)], "farbe"));
             it.add(new Punkt.Item(getString(R.string.warm_light), wm[Warm.modus(this)], Warm.MODUS));
             if (Warm.modus(this) != 0) it.add(new Punkt.Item(getString(R.string.warmth), ws[Warm.staerke(this)], Warm.STAERKE));
+            it.add(new Punkt.Item(getString(R.string.language), getResources().getStringArray(R.array.sprachen)[Sprache.aktuell()], "sprache"));
+            it.add(new Punkt.Item(getString(R.string.og_more), null, "og:Settings$PreferencesDashboardActivity"));
         } else if (seite == TOENE) {
             it.add(new Punkt.Item(getString(R.string.silent_in_status_menu), getString(sys("vibrate_when_ringing", 0) == 1 ? R.string.with_vibration : R.string.fully_silent), "lautlos"));
             it.add(new Punkt.Item(getString(R.string.menu_sounds), sys("sound_effects_enabled", 1) == 1 ? getString(R.string.on) : aus, "menuton"));
             it.add(new Punkt.Item(getString(R.string.lock_sounds), sys("lockscreen_sounds_enabled", 1) == 1 ? getString(R.string.on) : aus, "sperrton"));
+            it.add(new Punkt.Item(getString(R.string.og_more), null, "og:Settings$SoundSettingsActivity"));
         } else if (seite == WECKER) {
             it.add(new Punkt.Item(getString(R.string.gentle_wake), null, "wecker_einst"));
             it.add(new Punkt.Item(getString(R.string.bedtime), null, "wecker_schlaf"));
@@ -81,6 +90,7 @@ public class Einstellungen extends Activity {
             it.add(new Punkt.Item(getString(R.string.lift_to_answer), get(this, Annehmen.HEBEN) ? getString(R.string.lift_to_answer_on) : aus, Annehmen.HEBEN));
             it.add(new Punkt.Item(getString(R.string.updown_in_call), getString(get(this, LAUT_PFEILE) ? R.string.volume : R.string.like_punkt), LAUT_PFEILE));
             it.add(new Punkt.Item(getString(R.string.screen_at_ear), get(this, OHR) ? getString(R.string.screen_at_ear_on) : aus, OHR));
+            it.add(new Punkt.Item(getString(R.string.og_more), null, "og:Settings$CallsDashboardActivity"));
         } else {
             it.add(new Punkt.Item(getString(R.string.charge_hint), get(this, LADEN) ? getString(R.string.on) : aus, LADEN));
             it.add(new Punkt.Item(getString(R.string.sensor_home), getString(get(this, Sensorruhe.KEY) ? R.string.sensor_locked : R.string.sensor_normal), Sensorruhe.KEY));
@@ -139,6 +149,7 @@ public class Einstellungen extends Activity {
                 if (k.equals("info")) return true;
                 if (seite == AUSWAHL && k.startsWith("w")) { waehle(Integer.parseInt(k.substring(1))); seite = wahlVon; fill(wahlMerk); return true; }
                 if (wahl(k)) return true;
+                if (k.startsWith("og:")) { try { startActivity(new android.content.Intent().setClassName("com.android.settings", "com.android.settings." + k.substring(3))); } catch (Exception ignored) { liste.status(getString(R.string.setup_cannot_open)); } return true; }
                 if (k.equals("sys")) { try { startActivity(new android.content.Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } return true; }
                 if (k.equals("s3")) { merk = liste.selected(); seite = KUERZEL; fill(0); return true; }
                 if (k.startsWith("b") && seite == KUERZEL) { merkBereich = liste.selected(); bereich = Integer.parseInt(k.substring(1)); seite = TASTEN; fill(0); liste.status(Kuerzel.bereiche(this)[bereich]); return true; }

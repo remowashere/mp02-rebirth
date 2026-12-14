@@ -439,4 +439,14 @@
     <string name="display">Display</string>
     <string name="sounds">Sounds</string>
     <string name="alarms">Alarms</string>
+    <string name="og_network">Connectivity</string>
+    <string name="og_datetime">Date and time</string>
+    <string name="og_preferences">Preferences</string>
+    <string name="og_apps">Applications</string>
+    <string name="og_voicemail">Voicemail</string>
+    <string name="og_security">Security</string>
+    <string name="og_developer">Developer options</string>
+    <string name="og_about">About</string>
+    <string name="og_reset">Reset</string>
+    <string name="og_more">More from Punkt</string>
 </resources>

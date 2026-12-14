@@ -66,7 +66,7 @@ public class Ersteinrichtung extends Activity {
     /** Was der Schritt oeffnet; null, wenn die App dafuer fehlt. */
     Intent ziel(int s) {
         switch (s) {
-            case ZEIT: return new Intent(Settings.ACTION_DATE_SETTINGS);
+            case ZEIT: return new Intent().setClassName("com.android.settings", "com.android.settings.Settings$DatetimeDashboardActivity"); // Punkts Seite mit Weltkarte
             case WLAN: return new Intent(Settings.ACTION_WIFI_SETTINGS);
             case ZUHAUSE: { Intent i = app(P + "karte"); return i == null ? null : i.putExtra("zuhause", true); }
             case WETTER: return app(P + "wetter");
