@@ -194,7 +194,7 @@ public class MainActivity extends Activity {
 
     /**
      * Kurzfassung fuer andere Apps (z. B. „Guten Morgen“ im Wecker): /sdcard/MP02/wetter.txt, je Zeile „Schluessel=Wert“:
-     * zeit (ms), ort, jetzt („3°, bedeckt“), tag.JJJJ-MM-TT=Text|min|max|Regen-%. Wird nur beim Laden geschrieben.
+     * zeit (ms), ort, jetzt („3°, bedeckt“), jetzt.code (WMO), tag.JJJJ-MM-TT=Text|min|max|Regen-%. Wird nur beim Laden geschrieben.
      */
     static void teilen(String ort, String js) {
         try {
@@ -203,6 +203,7 @@ public class MainActivity extends Activity {
             b.append("zeit=").append(System.currentTimeMillis()).append('\n').append("ort=").append(ort).append('\n');
             JSONObject cur = o.optJSONObject("current");
             if (cur != null) b.append("jetzt=").append(deg(cur.getDouble("temperature_2m"))).append(", ").append(wx(cur.getInt("weather_code"))).append('\n');
+            if (cur != null) b.append("jetzt.code=").append(cur.getInt("weather_code")).append('\n'); // WMO-Code, z. B. fuer ein Wetter-Icon
             JSONObject d = o.getJSONObject("daily");
             JSONArray t = d.getJSONArray("time");
             for (int i = 0; i < t.length(); i++)
