@@ -285,11 +285,10 @@ public class MainActivity extends Activity implements LocationListener {
             ortungAus = null;
             if (zu) return;
             if (l != null) { if (ich == null) onLocationChanged(l); return; }
-            if (wartetFahrt || wartetNahe) {
-                wartetFahrt = false; wartetNahe = false;
-                String m = f == null || f.isEmpty() ? getString(R.string.common_no_gps) : f;
-                meldung = m; liste.status(m); karte.invalidate();
-            }
+            // keine Position: immer kurz sagen, warum (sonst wirkt die Ortung einfach kaputt)
+            wartetFahrt = false; wartetNahe = false;
+            String m = f == null || f.isEmpty() ? getString(R.string.common_no_gps) : f;
+            meldung = m; liste.status(m); karte.invalidate();
         });
     }
 
