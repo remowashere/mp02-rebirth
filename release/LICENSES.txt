@@ -9,6 +9,10 @@ tools/adb, tools/fastboot (falls im Paket enthalten)
   Unverändert übernommen. Die vollständigen Lizenzhinweise der Platform-Tools
   liegen, soweit vorhanden, als tools/NOTICE-platform-tools.txt bei.
 
+apps/0_tt9.apk
+  Traditional T9, (c) Dimo Karaivanov and contributors. Apache License 2.0.
+  Quelltext: https://github.com/sspanak/tt9
+
 apps/0_ankidroid.apk
   AnkiDroid, (c) AnkiDroid Open Source Team.
   Lizenz: GNU General Public License, Version 3
