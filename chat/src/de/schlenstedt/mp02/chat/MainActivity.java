@@ -643,6 +643,7 @@ public class MainActivity extends Activity {
                     case KeyEvent.KEYCODE_DPAD_DOWN: if (!fadenView.bewegen(1)) { e.startTracking(); schreibenBeimLoslassen = c; } return true;
                     case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: nachrichtMenue(); return true;
                     case KeyEvent.KEYCODE_POUND: e.startTracking(); schreibenBeimLoslassen = c; return true;
+                    case KeyEvent.KEYCODE_STAR: aufnahmeStart(); return true;
                     case KeyEvent.KEYCODE_1: e.startTracking(); return true; // lang: Sprachnachricht (Mikrofon auf der 1)
                     case KeyEvent.KEYCODE_BACK: if (play != null) { spielStop(); melde(getString(R.string.stopped)); } else schliessen(); return true;
                 }
@@ -661,7 +662,7 @@ public class MainActivity extends Activity {
                 break;
             case AUFNAHME:
                 switch (c) {
-                    case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: aufnahmeSenden(); return true;
+                    case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_STAR: aufnahmeSenden(); return true;
                     case KeyEvent.KEYCODE_BACK: aufnahmeVerwerfen(); melde(getString(R.string.discarded)); return true;
                 }
                 return true;

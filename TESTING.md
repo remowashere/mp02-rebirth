@@ -71,7 +71,7 @@ machen“ im Assistenten.
 - [x] Liste: Dienst, Zeit, letzte Nachricht, Zähler; neue Nachricht erscheint bei offener App binnen Sekunden
 - [x] Gespräch lesen (Ende-zu-Ende verschlüsselt), antworten (am Gerät über adb getippt)
 - [ ] Antworten mit TT9 von Hand; Entwurf bleibt beim Verlassen nach oben
-- [x] Sprachnachricht: 1 lang drücken, Punkt senden, abspielen über Punkt-Menü
+- [x] Sprachnachricht: * oder 1 lang aufnehmen, Punkt senden, abspielen über Punkt-Menü
 - [x] Benachrichtigung bei geschlossener App (Auftrag alle 15 min)
 - [ ] Foto ansehen; ältere Nachrichten oben nachladen bei langem Gespräch
 - [ ] Akku über einen Tag mit Chat im Hintergrund
