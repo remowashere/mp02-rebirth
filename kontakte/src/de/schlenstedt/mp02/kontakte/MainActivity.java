@@ -232,6 +232,8 @@ public class MainActivity extends Activity {
 
     void kopf(String s) { kopf.setText(s); kopf.setVisibility(View.VISIBLE); }
 
+    int trennerListe = -1;
+
     void zeige(int m) {
         if (modus == LISTE && m != LISTE) selListe = liste.selected();
         if (modus == KONTAKT) selKontakt = liste.selected();
@@ -246,12 +248,13 @@ public class MainActivity extends Activity {
             if (hinzu != null) { kopf(getString(R.string.add_number_to)); it.add(new Punkt.Item(text(NEU), hinzu, NEU)); }
             else if (such.length() == 0) {
                 it.add(new Punkt.Item(text(NEU), null, NEU));
-                it.add(new Punkt.Item(text(SUCHEN), getString(R.string.type_digits), SUCHEN));
+                it.add(new Punkt.Item(text(SUCHEN), null, SUCHEN));
                 it.add(new Punkt.Item(text(MEINE), meineNummer(), MEINE));
                 it.add(new Punkt.Item(text(KURZWAHL), null, KURZWAHL));
             }
             if (such.length() > 0) kopf(getString(R.string.search_for, such));
             int menue = it.size();
+            trennerListe = menue;
             for (Kontakt x : alle) if (passt(x))
                 it.add(new Punkt.Item(x.name, (x.fav ? getString(R.string.favorite_prefix) : "") + (x.nummern.isEmpty() ? getString(R.string.no_number) : x.nummern.get(0)), x));
             if (it.size() == menue) it.add(new Punkt.Item(getString(such.length() > 0 ? R.string.nothing_found : R.string.no_contacts), null, null));
@@ -263,6 +266,7 @@ public class MainActivity extends Activity {
             it.add(new Punkt.Item(text(offen.fav ? FAV_AUS : FAV_AN), null, offen.fav ? FAV_AUS : FAV_AN));
             it.add(new Punkt.Item(text(BEARBEITEN), null, BEARBEITEN));
             int menue = it.size();
+            trennerListe = menue;
             try (Cursor c = getContentResolver().query(Data.CONTENT_URI, new String[]{Data.MIMETYPE, Data.DATA1, Data.DATA2, Data.DATA3},
                     Data.CONTACT_ID + "=? AND " + Data.MIMETYPE + " IN (?,?)",
                     new String[]{"" + offen.id, Phone.CONTENT_ITEM_TYPE, Email.CONTENT_ITEM_TYPE}, Data.MIMETYPE + " DESC, " + Data.IS_SUPER_PRIMARY + " DESC")) {
@@ -302,6 +306,7 @@ public class MainActivity extends Activity {
             it.add(new Punkt.Item(frage, null, JA));
         }
         liste.set(it, sel);
+        if (m == LISTE) liste.trenner = trennerListe;
         liste.requestFocus();
     }
 

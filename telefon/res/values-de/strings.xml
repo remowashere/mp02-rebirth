@@ -63,7 +63,7 @@
     <string name="date_time_pattern">d.M. HH:mm</string>
     <string name="only_once">nur einmal nötig</string>
     <string name="no_missed_calls">Keine verpassten Anrufe</string>
-    <string name="call_log_empty">Deine Anrufliste ist leer</string>
+    <string name="call_log_empty">Keine Anrufe</string>
     <string name="hint_log">Punkt = Auswahl  Anruftaste = anrufen</string>
     <string name="delete_missed">Verpasste löschen</string>
     <string name="delete_all_calls">Alle Anrufe löschen</string>

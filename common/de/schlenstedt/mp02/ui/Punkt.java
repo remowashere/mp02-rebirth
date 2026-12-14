@@ -131,7 +131,12 @@ public final class Punkt {
             p.setTypeface(FONT);
         }
 
+        /** Wie bei Punkt: duenne Linie zwischen den Menuepunkten oben und dem Inhalt (Index des ersten Inhalts, -1 = keine).
+         *  Nach set() setzen; set() loescht sie. */
+        public int trenner = -1;
+
         public void set(List<Item> list, int select) {
+            trenner = -1;
             items.clear();
             items.addAll(list);
             sel = Math.max(0, Math.min(select, items.size() - 1));
@@ -274,6 +279,15 @@ public final class Punkt {
                 if (y + 7 * k > getHeight() - (hasHint ? 22 * k : 0)) continue; // halb abgeschnittene Zeile am unteren Rand weglassen
                 p.setTextSize(ROW_T * k); p.setColor(DIM);
                 c.drawText(fit(p, it.text, w - ROW_X - 6), ROW_X, y, p);
+            }
+            if (trenner > 0 && trenner <= items.size()) {
+                int t = trenner - 1; // Linie unter diesem Eintrag
+                float subExtra = subZeilen(w) * 22 * k, unten;
+                if (t == sel) unten = top + FOCUS_H * k + subExtra;
+                else if (t < sel) unten = top - (sel - t - 1) * ROW_H * k;
+                else unten = top + FOCUS_H * k + subExtra + (t - sel) * ROW_H * k;
+                p.setColor(FAINT);
+                c.drawRect(ROW_X, unten, w - ROW_X, unten + Math.max(1, k), p);
             }
             c.restore();
             if (hasHint) {

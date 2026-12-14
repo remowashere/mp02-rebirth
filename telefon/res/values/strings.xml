@@ -63,7 +63,7 @@
     <string name="date_time_pattern">M/d HH:mm</string>
     <string name="only_once">needed only once</string>
     <string name="no_missed_calls">No missed calls</string>
-    <string name="call_log_empty">Your call log is empty</string>
+    <string name="call_log_empty">No calls</string>
     <string name="hint_log">Dot = choose  Call key = call</string>
     <string name="delete_missed">Delete missed</string>
     <string name="delete_all_calls">Delete all calls</string>

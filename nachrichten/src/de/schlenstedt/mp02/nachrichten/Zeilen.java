@@ -102,7 +102,7 @@ final class Zeilen extends View {
             if (i == trenner && i != sel) { // duenne Linie ueber dem ersten Gespraech
                 p.setColor(Punkt.FAINT);
                 float ly = (i < sel ? y - Punkt.ROW_H * k * 0.72f : y - Punkt.ROW_H * k * 0.78f) + 1;
-                c.drawRect(Punkt.ROW_X, ly, w - 7 * k, ly + 1, p);
+                c.drawRect(Punkt.ROW_X, ly, w - Punkt.ROW_X * k, ly + Math.max(1, k), p); // wie Punkt: Linie endet mit Rand
             }
         }
     }

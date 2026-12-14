@@ -205,6 +205,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (modus != LISTE) return;
                 liste.set(it, sel < 0 ? (it.size() > 2 ? 2 : 1) : sel);
+                liste.trenner = 2; // Linie unter „Neue Notiz“ wie bei Punkt
                 liste.hint = "";
             });
         });

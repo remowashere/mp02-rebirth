@@ -219,6 +219,8 @@ public class MainActivity extends Activity {
 
     // ---------- Anzeige ----------
 
+    int trennerListe = -1;
+
     void zeige(int m) {
         if (modus == LISTE && m != LISTE) selListe = liste.selected();
         modus = m;
@@ -229,6 +231,7 @@ public class MainActivity extends Activity {
             it.add(new Punkt.Item(text(ALLE_LOESCHEN), null, ALLE_LOESCHEN));
             it.add(new Punkt.Item(text(nurVerpasst ? ALLE : VERPASSTE), null, VERPASSTE));
             int kopf = it.size();
+            trennerListe = kopf;
             for (Eintrag e : eintraege) {
                 String wer = e.name != null ? e.name : e.nummer.isEmpty() ? getString(R.string.unknown) : e.nummer;
                 boolean verpasst = e.typ == CallLog.Calls.MISSED_TYPE;
@@ -255,6 +258,7 @@ public class MainActivity extends Activity {
             it.add(new Punkt.Item(text(VORHANDEN), null, VORHANDEN));
         }
         liste.set(it, sel);
+        if (m == LISTE) liste.trenner = trennerListe;
     }
 
     void loeschen() {
