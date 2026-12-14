@@ -37,6 +37,7 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -332,6 +333,25 @@ public class MainActivity extends Activity {
         return -1;
     }
 
+    /** Konto fuer neue Kontakte: das synchronisierte Adressbuch mit den meisten Kontakten (z. B. DAVx5/iCloud),
+     *  damit neue Kontakte mit dem Server abgeglichen werden. SIM-Konten zaehlen nicht. null = nur auf dem Telefon. */
+    String[] konto() {
+        Map<String, Integer> anzahl = new HashMap<>();
+        String[] best = null; int max = 0;
+        try (Cursor c = getContentResolver().query(RawContacts.CONTENT_URI, new String[]{RawContacts.ACCOUNT_TYPE, RawContacts.ACCOUNT_NAME},
+                RawContacts.ACCOUNT_TYPE + " IS NOT NULL AND " + RawContacts.DELETED + "=0", null, null)) {
+            while (c != null && c.moveToNext()) {
+                String typ = c.getString(0), name = c.getString(1);
+                if (typ == null || name == null || typ.toLowerCase(Locale.ROOT).contains("sim")) continue;
+                String k = typ + "\n" + name;
+                Integer n = anzahl.get(k); n = n == null ? 1 : n + 1;
+                anzahl.put(k, n);
+                if (n > max) { max = n; best = new String[]{typ, name}; }
+            }
+        } catch (Exception ignored) { }
+        return best;
+    }
+
     static ContentProviderOperation telefon(ContentProviderOperation.Builder b, String n) {
         return b.withValue(Data.MIMETYPE, Phone.CONTENT_ITEM_TYPE).withValue(Phone.NUMBER, n).withValue(Phone.TYPE, Phone.TYPE_MOBILE).build();
     }
@@ -349,8 +369,9 @@ public class MainActivity extends Activity {
                     .withValue(StructuredName.FAMILY_NAME, null).withValue(StructuredName.MIDDLE_NAME, null).build());
             if (raw >= 0 && !num.isEmpty()) ops.add(telefon(ContentProviderOperation.newInsert(Data.CONTENT_URI).withValue(Data.RAW_CONTACT_ID, raw), num));
         } else if (!n.isEmpty() || !num.isEmpty()) {
+            String[] k = konto();
             ops.add(ContentProviderOperation.newInsert(RawContacts.CONTENT_URI)
-                .withValue(RawContacts.ACCOUNT_TYPE, null).withValue(RawContacts.ACCOUNT_NAME, null).build());
+                .withValue(RawContacts.ACCOUNT_TYPE, k == null ? null : k[0]).withValue(RawContacts.ACCOUNT_NAME, k == null ? null : k[1]).build());
             ops.add(ContentProviderOperation.newInsert(Data.CONTENT_URI).withValueBackReference(Data.RAW_CONTACT_ID, 0)
                 .withValue(Data.MIMETYPE, StructuredName.CONTENT_ITEM_TYPE).withValue(StructuredName.DISPLAY_NAME, n.isEmpty() ? num : n).build());
             if (!num.isEmpty()) ops.add(telefon(ContentProviderOperation.newInsert(Data.CONTENT_URI).withValueBackReference(Data.RAW_CONTACT_ID, 0), num));
