@@ -66,6 +66,16 @@ machen“ im Assistenten.
 - [ ] Lange Notiz blättern; Bearbeiten; Löschen (Rückfrage steht auf „Nein“); „Als SMS senden“ öffnet Nachrichten
 - [ ] Aus Nachrichten „Als Notiz speichern“ erscheint hier
 
+### Chat (eigener Server: server/mp02-gateway)
+- [x] `Download/mp02_chat.txt` wird übernommen und gelöscht; ohne Datei Hinweis statt Liste
+- [x] Liste: Dienst, Zeit, letzte Nachricht, Zähler; neue Nachricht erscheint bei offener App binnen Sekunden
+- [x] Gespräch lesen (Ende-zu-Ende verschlüsselt), antworten (am Gerät über adb getippt)
+- [ ] Antworten mit TT9 von Hand; Entwurf bleibt beim Verlassen nach oben
+- [x] Sprachnachricht: 1 gedrückt halten, Punkt senden, abspielen über Punkt-Menü
+- [x] Benachrichtigung bei geschlossener App (Auftrag alle 15 min)
+- [ ] Foto ansehen; ältere Nachrichten oben nachladen bei langem Gespräch
+- [ ] Akku über einen Tag mit Chat im Hintergrund
+
 ## Verzahnung der Apps
 - [ ] Wetter „0 = hier“ → sofort danach Karte öffnen: zeigt den Ort ohne neue Suche; Abfahrten in Karten mit „Mein Standort“ ebenso (`/sdcard/MP02/ort.txt` existiert)
 - [ ] Kalender: Termin mit Ort öffnen → `#` Karten: Verbindung mit Ziel und Ankunftszeit, `5` Karten sucht den Ort

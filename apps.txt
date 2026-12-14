@@ -8,7 +8,7 @@
 #   Bau      -    = bash build.sh
 #            test = bash build.sh test (Kalender: eigener Paketname neben Punkts altem Kalender)
 #   APK      Datei unter <Ordner>/build/
-#   Umfang   release = im Paket fuer alle · privat = braucht einen eigenen Server (Listen, Frage), nicht im Paket
+#   Umfang   release = im Paket fuer alle · privat = braucht einen eigenen Server (Listen, Frage, Chat), nicht im Paket
 #
 # Reihenfolge = Reihenfolge beim Aufspielen: erst der Helfer (Rechte, Tasten), dann die Apps, die Punkts Apps ersetzen.
 helfer       de.schlenstedt.mp02.helfer       -     helfer.apk         release
@@ -29,3 +29,4 @@ tickets      de.schlenstedt.mp02.tickets      -     tickets.apk        release
 codes        de.schlenstedt.mp02.codes        -     codes.apk          release
 listen       de.schlenstedt.mp02.listen       -     listen.apk         privat
 frage        de.schlenstedt.mp02.frage        -     frage.apk          privat
+chat         de.schlenstedt.mp02.chat         -     chat.apk           privat
