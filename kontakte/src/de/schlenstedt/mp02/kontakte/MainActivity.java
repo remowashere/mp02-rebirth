@@ -115,6 +115,7 @@ public class MainActivity extends Activity {
         if (Intent.ACTION_INSERT.equals(a)) { vonAussen = true; neu(i.getStringExtra(ContactsContract.Intents.Insert.NAME), p); }
         else if (Intent.ACTION_INSERT_OR_EDIT.equals(a)) { vonAussen = true; hinzu = p; zeige(LISTE); }
         else if (Intent.ACTION_VIEW.equals(a) && i.getData() != null) { vonAussen = true; zeigen = i.getData(); zeige(LISTE); }
+        else if ("kurzwahl".equals(i.getStringExtra("seite"))) zeige(UEBERSICHT); // Ersteinrichtung im Helfer
         else zeige(LISTE);
     }
 

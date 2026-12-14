@@ -178,11 +178,30 @@ public class Start extends Activity {
                     android.Manifest.permission.READ_CONTACTS, android.Manifest.permission.CALL_PHONE, android.Manifest.permission.READ_PHONE_STATE})
                 if (checkSelfPermission(r) != PackageManager.PERMISSION_GRANTED) fehlt.add(r);
             prefs.edit().putBoolean("rechteGefragt", true).apply();
-            if (!fehlt.isEmpty()) try { requestPermissions(fehlt.toArray(new String[0]), 1); } catch (Exception ignored) { }
+            if (!fehlt.isEmpty()) try { requestPermissions(fehlt.toArray(new String[0]), 1); fragt = true; } catch (Exception ignored) { }
         }
+        if (!fragt) ersteinrichtung(); // sonst nach der Abfrage (nie zwei Fenster uebereinander)
     }
 
-    @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { zaehlen(); }
+    boolean fragt;
+
+    @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { zaehlen(); ersteinrichtung(); }
+
+    /**
+     * Ersteinrichtung am Telefon (App Helfer): genau einmal von selbst zeigen, solange /sdcard/MP02/eingerichtet.txt fehlt.
+     * Die Datei schreibt die Ersteinrichtung am Ende; spaeter jederzeit ueber den eigenen Eintrag im Menue erreichbar.
+     */
+    void ersteinrichtung() {
+        if (prefs.getBoolean("einrichtungGezeigt", false)) return;
+        prefs.edit().putBoolean("einrichtungGezeigt", true).apply();
+        try {
+            if (new java.io.File(new java.io.File(android.os.Environment.getExternalStorageDirectory(), "MP02"), "eingerichtet.txt").exists()) return;
+        } catch (Exception ignored) { }
+        try {
+            startActivity(new Intent().setClassName("de.schlenstedt.mp02.helfer", "de.schlenstedt.mp02.helfer.Ersteinrichtung")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception ignored) { } // Helfer fehlt: Startbildschirm laeuft wie immer
+    }
 
     @Override protected void onResume() {
         super.onResume();

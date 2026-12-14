@@ -74,6 +74,13 @@ machen“ im Assistenten.
 - [ ] Helfer › Tastenkürzel: neue Bereiche (Telefon, Im Gespräch, Kontakte, Nachrichten, Notizen) lesbar, nichts abgeschnitten
 - [ ] Farben auf „Schwarz“ stellen: alle Apps (auch Telefon, Kontakte, Nachrichten) wechseln beim nächsten Öffnen
 
+## Ersteinrichtung und Assistent
+- [ ] Ersteinrichtung: nach dem Assistenten (Startbildschirm als Standard) öffnet sie sich einmal von selbst; ohne `/sdcard/MP02/eingerichtet.txt`, aber nach dem ersten Mal nicht erneut
+- [ ] Ersteinrichtung: jeder Schritt öffnet die richtige Stelle (Datum/Uhrzeit, WLAN, Karten mit offener Suche → 0 speichert Zuhause und kehrt zurück, Wetter, Kalender-Anmeldung, DAVx5, Kontakte › Kurzwahl, Wecker, AnkiWeb-Anmeldung); Zurück = nächster Schritt; fehlende Apps werden übersprungen
+- [ ] Ersteinrichtung: Tastenhilfe und Farben schalten; „Fertig“ schreibt `/sdcard/MP02/eingerichtet.txt`; Menü › Ersteinrichtung startet sie erneut
+- [ ] Assistent auf unentsperrtem Telefon: Probe meldet `INSTALL_FAILED_NOT_SUPPORT`, hält mit Link zur Anleitung von remowashere an
+- [ ] Assistent Schritt 8: nach „Ja, umstellen“ steht kein „Welche App?“-Fenster, der neue Startbildschirm ist da (Home-Taste wurde gedrückt)
+
 ## Skripte
 - [ ] `bash einrichten.sh` auf frischem Telefon: alle Apps aus apps.txt, keine Rechte-Abfrage beim ersten Öffnen einer App
 - [ ] `release/bauen.sh` → Paket enthält 17 Apps (+ AnkiDroid, falls `ANKIDROID_APK` gesetzt), apps.txt, gemeinsam.sh; `installer.sh` aus dem entpackten Paket läuft durch

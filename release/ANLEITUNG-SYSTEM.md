@@ -1,8 +1,29 @@
-# Stufe 2: System-Reparaturen (fortgeschritten)
+# Entsperren und System-Reparaturen (fortgeschritten)
 
 Diese Reparaturen ändern Punkts System selbst. Wir verteilen keine Punkt-Software; die Skripte bauen die
 Änderungen in **die Abbilder deines eigenen Telefons**. Voraussetzung: entsperrter Bootloader, lk2nd,
 eine Sicherung von `system.img` und `vendor.img` deines Geräts.
+
+## Voraussetzung für alles: Telefon entsperren
+
+Auch die Apps (Stufe 1) brauchen ein entsperrtes Telefon. Punkts Firmware ist ein `user`-Build
+(`ro.build.type=user`) und verweigert `adb install` mit `INSTALL_FAILED_NOT_SUPPORT`: Die Sperre sitzt in
+`PackageManagerShellCommand.isAllowed()` in `services.jar`. Der Assistent probiert das gleich zu Beginn mit einer
+kleinen App aus und hält mit einem Hinweis auf diese Anleitung an, wenn die Sperre noch aktiv ist.
+
+Den ganzen Weg hat **remowashere** herausgefunden und aufgeschrieben (MIT-Lizenz) – vielen Dank:
+**https://github.com/remowashere/punkt-mp02-gen1-unlock**
+
+1. Bootloader entsperren.
+2. lk2nd für das MP02: lk2nd 23.1, angepasst mit dem Skript `scripts/patch_lk2nd_dtb.py` aus remowasheres Anleitung.
+   Unser `lk2nd.img` ist Byte für Byte identisch mit dem Ergebnis dieses Skripts. Prüfen:
+   `shasum -a 256 lk2nd.img` (Mac) bzw. `sha256sum lk2nd.img` (Linux) muss ergeben:
+   `2566be7d3c6a624f8bb9c876a01676c415141852d7626614c7967920679938f7`
+3. Die Installationssperre in `services.jar` aufheben, wie in der Anleitung beschrieben.
+
+Danach den Assistenten starten. Die folgenden Reparaturen (Stufe 2) sind weiterhin freiwillig.
+
+## Stufe 2: Reparaturen
 
 **Risiko:** Ein Fehler kann einen Neustart-Kreis auslösen. Rückweg: die eigene Sicherung genauso aufspielen.
 Vorher Akku über 60 %, Telefon am Kabel.

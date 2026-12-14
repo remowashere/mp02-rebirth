@@ -69,7 +69,8 @@ import org.json.JSONObject;
  * Kacheln: ein Lade-Thread, neueste Anfrage zuerst, begrenzte Warteschlange; nicht mehr sichtbare Kacheln werden
  * uebersprungen, fehlgeschlagene erst nach einer Pause (1 min, dann laenger) erneut versucht.
  * Von aussen: Extra „suche“ (Text) sucht gleich; Extra „ziel“ (Text) und „an“ (ms) sucht eine Verbindung mit Ankunft
- * vor diesem Zeitpunkt (Kalender: Ort und Beginn eines Termins).
+ * vor diesem Zeitpunkt (Kalender: Ort und Beginn eines Termins). Extra „zuhause“ (true, Ersteinrichtung im Helfer):
+ * gleich die Suche oeffnen; 0 auf einem Treffer speichert ihn als Zuhause und kehrt zurueck.
  */
 public class MainActivity extends Activity implements LocationListener {
     static final String UA = "MP02Rebirth/0.2 (+https://github.com/moschle/mp02-rebirth)";
@@ -226,8 +227,15 @@ public class MainActivity extends Activity implements LocationListener {
             zeige(SUCHE);
             eingabe.setText(suche.trim());
             suchen();
+        } else if (i != null && i.getBooleanExtra("zuhause", false)) {
+            i.removeExtra("zuhause");
+            einrichtung = true;
+            zeige(SUCHE);
+            liste.status(getString(R.string.setup_home_hint));
         }
     }
+
+    boolean einrichtung; // von der Ersteinrichtung geoeffnet: Zuhause suchen und speichern
 
     @Override protected void onResume() {
         super.onResume();
@@ -409,6 +417,7 @@ public class MainActivity extends Activity implements LocationListener {
             case TREFFER:
                 for (Ort o : treffer) it.add(new Punkt.Item(o.name, o.sub, o));
                 sel = selTreffer; hint = getString(R.string.hint_results);
+                if (einrichtung) liste.status(getString(R.string.setup_home_pick)); // auch ohne Tastenhilfe sichtbar
                 break;
             case MENUE:
                 it.add(new Punkt.Item(getString(R.string.walk), null, ZU_FUSS));
@@ -594,6 +603,7 @@ public class MainActivity extends Activity implements LocationListener {
         }
         boolean ok = Zuhause.speichern(o.name, o.lat, o.lon);
         liste.status(getString(ok ? R.string.home_saved : R.string.home_not_saved));
+        if (ok && einrichtung) liste.postDelayed(this::finish, 1500); // zurueck zur Ersteinrichtung
     }
 
     /** 0 auf der Karte (ohne Ziel): nach Hause, zu Fuss oder mit Bus und Bahn (wie zuletzt gewaehlt). */

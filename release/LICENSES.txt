@@ -15,8 +15,13 @@ apps/0_ankidroid.apk
   Quelltext: https://github.com/ankidroid/Anki-Android
 
 lk2nd.img (falls im Paket enthalten)
-  lk2nd, Bootloader-Aufsatz für Qualcomm-Geräte.
-  Quelltext und Lizenz: https://github.com/msm8916-mainline/lk2nd
+  lk2nd 23.1, Bootloader-Aufsatz für Qualcomm-Geräte.
+  Lizenz: GNU General Public License (Einzelheiten im Quelltext)
+  Quelltext: https://github.com/msm8916-mainline/lk2nd
+  Für das MP02 angepasst mit scripts/patch_lk2nd_dtb.py aus
+  https://github.com/remowashere/punkt-mp02-gen1-unlock
+  von remowashere, Lizenz: MIT. Danke für die ganze Entsperr-Anleitung.
+  SHA-256 von lk2nd.img: 2566be7d3c6a624f8bb9c876a01676c415141852d7626614c7967920679938f7
 
 Schrift in den Apps Fokus und Hören (assets/noto_sans.ttf)
   Noto Sans 1.04, (c) 2012 Google Inc.

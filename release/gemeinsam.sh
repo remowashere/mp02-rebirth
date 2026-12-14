@@ -75,10 +75,46 @@ einstellungen_setzen() {
   adb shell pm disable-user --user 0 com.qualcomm.qti.services.secureui </dev/null >/dev/null 2>&1
 }
 
+# Anleitung zum Entsperren (Bootloader, lk2nd, Installationssperre in services.jar) – von remowashere, MIT
+ENTSPERREN_URL="https://github.com/remowashere/punkt-mp02-gen1-unlock"
+
+# Punkts Firmware (ro.build.type=user) verweigert „adb install“ mit INSTALL_FAILED_NOT_SUPPORT – eine Sperre in
+# PackageManagerShellCommand.isAllowed() (services.jar). Probe mit einer kleinen App, bevor alle anderen folgen.
+# sperre_pruefen <apk>: 0 = Installieren geht, 1 = gesperrt (Meldung ausgegeben), 2 = anderer Fehler (Ausgabe in SPERRE_AUSGABE)
+sperre_pruefen() {
+  SPERRE_AUSGABE=$(adb install -r "$1" </dev/null 2>&1)
+  case "$SPERRE_AUSGABE" in
+    *INSTALL_FAILED_NOT_SUPPORT*)
+      tx "Dieses MP02 laesst noch keine eigenen Apps zu (INSTALL_FAILED_NOT_SUPPORT)." \
+         "This MP02 does not accept your own apps yet (INSTALL_FAILED_NOT_SUPPORT)."
+      tx "Punkts Firmware sperrt „adb install“. Zuerst entsperren: Bootloader, lk2nd und die Installationssperre in services.jar." \
+         "Punkt's firmware blocks “adb install”. Unlock first: bootloader, lk2nd and the install gate in services.jar."
+      tx "Anleitung (von remowashere): $ENTSPERREN_URL" "Guide (by remowashere): $ENTSPERREN_URL"
+      return 1 ;;
+    *Success*) return 0 ;;
+    *) return 2 ;;
+  esac
+}
+
 # Eigener Startbildschirm, Telefon und Nachrichten als Standard – nur was installiert ist.
+# Startbildschirm: eingeschaltet lassen, als Standard setzen, pruefen (einmal wiederholen), dann die Home-Taste druecken,
+# damit keine Auswahl „Welche App?“ stehen bleibt.
+startseite_setzen() {
+  local n
+  adb shell pm enable "$P.start" </dev/null >/dev/null 2>&1
+  for n in 1 2; do
+    adb shell cmd package set-home-activity --user 0 "$P.start/.Start" </dev/null >/dev/null 2>&1 \
+      || adb shell cmd package set-home-activity "$P.start/.Start" </dev/null >/dev/null 2>&1
+    adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME </dev/null 2>/dev/null \
+      | tr -d '\r' | grep -q "$P.start/" && break
+    sleep 2
+  done
+  adb shell input keyevent KEYCODE_HOME </dev/null >/dev/null 2>&1
+}
+
 standard_setzen() {
   local da; da=$(adb shell pm list packages "$P" </dev/null | tr -d '\r')
-  case "$da" in *"$P.start"*) adb shell cmd package set-home-activity "$P.start/.Start" </dev/null >/dev/null 2>&1 ;; esac
+  case "$da" in *"$P.start"*) startseite_setzen ;; esac
   case "$da" in *"$P.telefon"*) adb shell cmd telecom set-default-dialer "$P.telefon" </dev/null >/dev/null 2>&1 ;; esac
   case "$da" in *"$P.nachrichten"*)
     adb shell settings put secure sms_default_application "$P.nachrichten" </dev/null

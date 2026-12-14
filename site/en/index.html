@@ -160,18 +160,19 @@ footer p{margin:0 0 .5em;max-width:60em}
 
 <section id="installation"><div class="w">
   <h2>Installation</h2>
-  <p class="t dim">You need a Mac or Linux computer, a USB-C cable and half an hour. The script walks you through it. You don’t have to unlock anything, and everything can be removed again.</p>
+  <p class="t dim">You need a Mac or Linux computer, a USB-C cable and half an hour. The script walks you through it, and the apps can be removed again. You need an unlocked phone: Punkt’s stock firmware does not accept your own apps.</p>
   <a class="btn p" href="https://github.com/moschle/mp02-rebirth/releases/latest/download/mp02-rebirth.zip">Download MP02 Rebirth</a>
   <ol class="steps">
+    <li><div><h3>Unlock the phone</h3><p>Punkt’s firmware refuses to install your own apps (<code>INSTALL_FAILED_NOT_SUPPORT</code>, a gate in <code>services.jar</code>). So first: unlock the bootloader, boot lk2nd and patch out the install gate. remowashere documented the whole chain: <a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">punkt-mp02-gen1-unlock</a> (MIT). Thank you! The installer checks for the gate right at the start and stops if it is still active.</p></div></li>
     <li><div><h3>Charge the battery</h3><p>At least 60 percent. Older batteries collapse under load, so the installer puts each app on one at a time with a pause and stops if the phone restarts.</p></div></li>
     <li><div><h3>Turn on USB debugging</h3><p>Settings › About, press “Build number” seven times. Then Settings › System › Developer options › USB debugging. Plug in the phone and choose “Allow” on the phone.</p></div></li>
     <li><div><h3>Install adb</h3><p>The program the computer uses to talk to the phone.</p><pre><button class="cp" type="button">Copy</button><code>brew install android-platform-tools   # Mac
 sudo apt install adb                   # Linux</code></pre></div></li>
     <li><div><h3>Start the installer</h3><p>Unpack the package and start it in the terminal.</p><pre><button class="cp" type="button">Copy</button><code>cd mp02-rebirth-0.1 && bash installer.sh</code></pre></div></li>
-    <li><div><h3>Afterwards</h3><p>To learn the keys, turn on Helfer › Tastenhilfe. Once everything runs, turn USB debugging off again.</p></div></li>
+    <li><div><h3>Afterwards</h3><p>The first-time setup starts on the phone by itself: time, Wi-Fi, home, weather, calendar, speed dial, alarms – all with the keys, every step can be skipped. To learn the keys, turn on Helfer › Tastenhilfe. Once everything runs, turn USB debugging off again.</p></div></li>
   </ol>
   <div class="stufen">
-    <div><h3>Stage 1: Apps and settings</h3><p>The apps, the Helfer (helper), faster menus, silent with vibration and the battery settings. The installer takes care of this.</p></div>
+    <div><h3>Stage 1: Apps and settings</h3><p>The apps, the Helfer (helper), faster menus, silent with vibration and the battery settings. The installer takes care of this – on an unlocked phone with the install gate patched (<a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">guide by remowashere</a>).</p></div>
     <div><h3>Stage 2: System</h3><p>First key press, deep sleep, sensor and clock, call log, SMS editing. Only with an unlocked bootloader and your own backup. The scripts modify the images of your own phone; I don’t distribute Punkt software.</p></div>
   </div>
 </div></section>

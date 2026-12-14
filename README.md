@@ -30,14 +30,21 @@ phone's language (see [Languages](#languages)).
 | `codes/` | Codes | TOTP two-factor codes, offline |
 | `listen/` | Listen | Shared lists – needs your **own** server (`server/api.php`), off by default |
 | `frage/` | Frage | Questions to Claude – needs your **own** server, off by default |
-| `helfer/` | Helfer | Brightness, quiet mode, colours, key help, ear detection during calls |
+| `helfer/` | Helfer | Brightness, quiet mode, colours, key help, ear detection during calls; **first-time setup** (own menu entry) |
 
 `apps.txt` is the single list of apps that all scripts read. `common/` holds the shared UI and helpers.
 The former separate departures app (`abfahrten/`) is now part of Karten; the setup assistant removes the old app.
 
 ### Stages
 
-1. **Stage 1 – apps only (no root, no unlocked bootloader).** Install the apps over USB (adb). Fully reversible
+0. **Unlock first (required, also for the apps).** Punkt's stock firmware is a `user` build and refuses
+   `adb install` with `INSTALL_FAILED_NOT_SUPPORT` – a gate in `PackageManagerShellCommand.isAllowed()` in
+   `services.jar`. *An earlier version of this README claimed stage 1 needs no unlock; that was wrong.*
+   GitHub user **remowashere** found and documented the full unlock chain (MIT):
+   <https://github.com/remowashere/punkt-mp02-gen1-unlock> – unlock the bootloader, build lk2nd 23.1 for the MP02 with
+   `scripts/patch_lk2nd_dtb.py`, patch the gate in `services.jar`. Our `lk2nd.img` is byte-identical to that build
+   (SHA-256 `2566be7d3c6a624f8bb9c876a01676c415141852d7626614c7967920679938f7`). Thank you!
+1. **Stage 1 – apps and settings.** Install the apps over USB (adb) on the unlocked phone. Reversible
    with `release/deinstallieren.sh` or "Alles rückgängig machen" in the setup assistant.
 2. **Stage 2 – system fixes (advanced, risky).** Scripts in `sys/`, `overlay/` and `patch/` modify images of
    **your own phone** (German translations as overlays, touch-mode and Doze fixes, launcher/lock-screen tweaks,
@@ -46,12 +53,18 @@ The former separate departures app (`abfahrten/`) is now part of Karten; the set
 
 ## Install (stage 1)
 
+0. Unlock the phone and patch the install gate (see [Stages](#stages)). The installer test-installs the smallest app
+   first and stops with a link to the guide if it sees `INSTALL_FAILED_NOT_SUPPORT`.
 1. Build a release package (see below) or use one published on the releases page.
 2. On the phone: *Settings › About › tap "Build number" 7×*, then enable *USB debugging*.
 3. Battery ≥ 60 %, phone connected by cable.
 4. macOS: double-click **"MP02 einrichten"**. Linux/macOS terminal: `bash installer.sh` in the unpacked package.
    The assistant installs the apps one by one with pauses (the aged MP02 batteries dislike load peaks),
    grants permissions and optionally makes the new home screen, dialer and SMS app the defaults.
+5. On the phone the **first-time setup** (Helfer › Ersteinrichtung) then starts by itself, once: time zone, Wi-Fi,
+   home address, weather places, iCloud calendar, DAVx5, speed dial, alarms and bedtime, AnkiWeb login, key help
+   and colours – keypad only, each step skippable with Back. It opens the existing screens of each app and writes
+   `/sdcard/MP02/eingerichtet.txt` at the end.
 
 Developers can also run `bash einrichten.sh` from the repository after building the apps.
 

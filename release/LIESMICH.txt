@@ -9,12 +9,22 @@ Die Apps folgen der Sprache des Telefons (Deutsch oder Englisch); der Assistent
 spricht Deutsch, wenn der Mac auf Deutsch steht, sonst Englisch.
 English: see README.txt
 
+Voraussetzung: entsperrtes Telefon
+Punkts Firmware lässt ab Werk keine eigenen Apps zu (Meldung
+INSTALL_FAILED_NOT_SUPPORT). Vorher Bootloader entsperren, lk2nd starten und
+die Installationssperre in services.jar aufheben. Anleitung von remowashere:
+https://github.com/remowashere/punkt-mp02-gen1-unlock
+Der Assistent prüft das zu Beginn und hält an, falls die Sperre noch aktiv ist.
+
 So geht es (Mac)
 1. Diesen Ordner vollständig entpacken und beisammen lassen.
 2. Telefon aufladen (mindestens 60 %) und das Kabel bereitlegen.
 3. Doppelklick auf „MP02 einrichten“ (das Programm, nicht die .command-Datei).
 4. Den Fenstern folgen. Abbrechen ist jederzeit möglich; ein erneuter Start
    macht dort weiter, wo aufgehört wurde.
+5. Danach startet am Telefon die Ersteinrichtung von selbst (Uhrzeit, WLAN,
+   Zuhause, Wetter, Kalender, Kurzwahl, Wecker …), nur mit den Tasten.
+   Jederzeit wieder: Menü › Ersteinrichtung.
 
 Wenn macOS das Programm nicht öffnen will
 macOS kennt den Hersteller nicht und blockiert deshalb den ersten Start.

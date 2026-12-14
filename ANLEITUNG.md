@@ -4,6 +4,10 @@ Auch auf dem Telefon: App **Helfer › Tastenkürzel**. Gilt für die eigenen Ap
 
 **Überall gleich:** Punkt = öffnen/bestätigen bzw. Menü · Zurück = eine Ebene hoch · # = neu bzw. suchen · * = neu laden/abgleichen · Löschen: 0 zweimal, in Nachrichten/Notizen/Kontakten/Wecker 0 bzw. Menü „Löschen“ mit Rückfrage (Nein steht zuerst).
 
+## Ersteinrichtung
+Startet nach dem Aufspielen einmal von selbst (danach: Menü › **Ersteinrichtung**). Zehn Schritte, jeder öffnet die vorhandene Stelle: Zeitzone und Uhrzeit · WLAN · Zuhause (Karten: Adresse eintippen, Punkt sucht, 0 speichert) · Wetter-Orte · Kalender (Apple-ID und App-Passwort) · Kontakte- und Kalender-Abgleich (DAVx5, falls installiert) · Kurzwahl · Wecker und Schlafenszeit · Anki (AnkiWeb-Anmeldung, falls installiert) · Tastenhilfe und Farben.
+Punkt = öffnen · Zurück oder „Später“ = überspringen · nach der Rückkehr kommt der nächste Schritt. Am Ende steht `/sdcard/MP02/eingerichtet.txt`.
+
 ## Startbildschirm
 Eigener Startbildschirm, aufgebaut wie der von Punkt.
 

@@ -84,7 +84,9 @@ public class MainActivity extends Activity {
         for (String r : wunsch)
             if (checkSelfPermission(r) != android.content.pm.PackageManager.PERMISSION_GRANTED) fehlt.add(r);
         if (!fehlt.isEmpty()) requestPermissions(fehlt.toArray(new String[0]), 1);
-        show(Sync.bereit(this) ? 0 : 2);
+        // Extra „einrichten“ (Ersteinrichtung im Helfer): gleich die Anmeldung zeigen, auch wenn schon eingerichtet
+        boolean einrichten = getIntent() != null && getIntent().getBooleanExtra("einrichten", false);
+        show(Sync.bereit(this) && !einrichten ? 0 : 2);
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {

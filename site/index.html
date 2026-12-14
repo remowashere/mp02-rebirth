@@ -159,18 +159,19 @@ footer p{margin:0 0 .5em;max-width:60em}
 
 <section id="installation"><div class="w">
   <h2>Installation</h2>
-  <p class="t dim">Du brauchst einen Mac oder Linux-Rechner, ein USB-C-Kabel und eine halbe Stunde. Das Skript führt dich durch. Entsperren musst du nichts, und alles lässt sich wieder entfernen.</p>
+  <p class="t dim">Du brauchst einen Mac oder Linux-Rechner, ein USB-C-Kabel und eine halbe Stunde. Das Skript führt dich durch, und die Apps lassen sich wieder entfernen. Voraussetzung ist ein entsperrtes Telefon: Punkts Firmware lässt ab Werk keine eigenen Apps zu.</p>
   <a class="btn p" href="https://github.com/moschle/mp02-rebirth/releases/latest/download/mp02-rebirth.zip">MP02 Rebirth herunterladen</a>
   <ol class="steps">
+    <li><div><h3>Telefon entsperren</h3><p>Punkts Firmware verweigert das Aufspielen eigener Apps (<code>INSTALL_FAILED_NOT_SUPPORT</code>, eine Sperre in <code>services.jar</code>). Vorher also: Bootloader entsperren, lk2nd starten und die Installationssperre aufheben. Den ganzen Weg hat remowashere aufgeschrieben: <a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">punkt-mp02-gen1-unlock</a> (MIT). Danke! Der Installer prüft die Sperre gleich zu Beginn und hält an, wenn sie noch aktiv ist.</p></div></li>
     <li><div><h3>Akku laden</h3><p>Mindestens 60 Prozent. Ältere Akkus brechen bei Last ein, deshalb spielt der Installer jede App einzeln mit Pause auf und hört auf, wenn das Telefon neu startet.</p></div></li>
     <li><div><h3>USB-Debugging einschalten</h3><p>Einstellungen › Info, siebenmal auf „Build-Nummer“ drücken. Dann Einstellungen › System › Entwickleroptionen › USB-Debugging. Telefon anstecken und auf dem Telefon „Zulassen“ wählen.</p></div></li>
     <li><div><h3>adb installieren</h3><p>Das Programm, über das der Rechner mit dem Telefon spricht.</p><pre><button class="cp" type="button">Kopieren</button><code>brew install android-platform-tools   # Mac
 sudo apt install adb                   # Linux</code></pre></div></li>
     <li><div><h3>Installer starten</h3><p>Paket entpacken und im Terminal starten.</p><pre><button class="cp" type="button">Kopieren</button><code>cd mp02-rebirth-0.1 && bash installer.sh</code></pre></div></li>
-    <li><div><h3>Danach</h3><p>Zum Lernen der Tasten Helfer › Tastenhilfe einschalten. Wenn alles läuft, USB-Debugging wieder ausschalten.</p></div></li>
+    <li><div><h3>Danach</h3><p>Am Telefon startet die Ersteinrichtung von selbst: Uhrzeit, WLAN, Zuhause, Wetter, Kalender, Kurzwahl, Wecker – alles mit den Tasten, jeder Schritt lässt sich überspringen. Zum Lernen der Tasten Helfer › Tastenhilfe einschalten. Wenn alles läuft, USB-Debugging wieder ausschalten.</p></div></li>
   </ol>
   <div class="stufen">
-    <div><h3>Stufe 1: Apps und Einstellungen</h3><p>Die Apps, der Helfer, schnellere Menüs, Lautlos mit Vibration und die Akku-Einstellungen. Das erledigt der Installer.</p></div>
+    <div><h3>Stufe 1: Apps und Einstellungen</h3><p>Die Apps, der Helfer, schnellere Menüs, Lautlos mit Vibration und die Akku-Einstellungen. Das erledigt der Installer – auf einem entsperrten Telefon mit aufgehobener Installationssperre (<a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">Anleitung von remowashere</a>).</p></div>
     <div><h3>Stufe 2: System</h3><p>Erster Tastendruck, Tiefschlaf, Sensor und Uhr, Anrufliste, SMS-Bedienung. Nur mit entsperrtem Bootloader und einer eigenen Sicherung. Die Skripte ändern die Abbilder des eigenen Telefons; Punkt-Software verteile ich nicht.</p></div>
   </div>
 </div></section>

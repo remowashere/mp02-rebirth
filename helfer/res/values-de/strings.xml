@@ -238,6 +238,8 @@
         <item>Licht, Ruhe, Tastenhilfe …</item>
         <item>Sanft wecken</item>
         <item>jetzt im Wecker › Einstellungen</item>
+        <item>App „Ersteinrichtung“</item>
+        <item>Schritt für Schritt einrichten</item>
     </string-array>
     <string-array name="kuerzel_7">
         <item>Punkt oder 5</item>
@@ -396,5 +398,38 @@
         <item>10 s zurück / vor</item>
         <item>0 zweimal</item>
         <item>Aufnahme löschen</item>
+    </string-array>
+    <string name="setup_name">Ersteinrichtung</string>
+    <string name="setup_step">%1$d/%2$d</string>
+    <string name="setup_later">Später</string>
+    <string name="setup_next">Weiter</string>
+    <string name="setup_hint">Punkt öffnet · Zurück = später</string>
+    <string name="setup_cannot_open">Lässt sich nicht öffnen</string>
+    <string name="setup_done">Fertig</string>
+    <string name="setup_done_sub">Jederzeit wieder: Menü › Ersteinrichtung</string>
+    <string name="setup_done_not_saved">Nicht gespeichert: Speicherzugriff fehlt</string>
+    <string-array name="setup_titel">
+        <item>Zeitzone und Uhrzeit</item>
+        <item>WLAN</item>
+        <item>Zuhause</item>
+        <item>Wetter-Orte</item>
+        <item>Kalender (iCloud)</item>
+        <item>Kontakte, Kalender-Abgleich</item>
+        <item>Kurzwahl</item>
+        <item>Wecker und Schlafenszeit</item>
+        <item>Anki</item>
+        <item>Tastenhilfe und Farben</item>
+    </string-array>
+    <string-array name="setup_text">
+        <item>Zeitzone wählen</item>
+        <item>Netz wählen, Passwort</item>
+        <item>Adresse suchen, 0 speichert</item>
+        <item>Orte in den Einstellungen</item>
+        <item>Apple-ID, App-Passwort</item>
+        <item>mit DAVx5</item>
+        <item>Tasten 2 bis 9 belegen</item>
+        <item>Wecker stellen, Schlafenszeit</item>
+        <item>bei AnkiWeb anmelden</item>
+        <item>Punkt schaltet um</item>
     </string-array>
 </resources>

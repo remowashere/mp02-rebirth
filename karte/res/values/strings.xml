@@ -85,4 +85,6 @@
     <string name="common_no_connection">No connection</string>
     <string name="common_no_server">No server set up (MP02/server.txt)</string>
     <string name="common_home">Home</string>
+    <string name="setup_home_hint">Type your address, then Dot to search</string>
+    <string name="setup_home_pick">Choose your home, then press 0 to save it</string>
 </resources>

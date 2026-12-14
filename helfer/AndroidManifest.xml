@@ -25,6 +25,10 @@
         <activity android:name=".Einstellungen" android:label="Helfer" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:screenOrientation="nosensor">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
+        <!-- Ersteinrichtung am Telefon: eigener Eintrag im Menue; der Startbildschirm zeigt sie einmal von selbst -->
+        <activity android:name=".Ersteinrichtung" android:label="@string/setup_name" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:screenOrientation="nosensor">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
         <service android:name=".Tasten" android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>

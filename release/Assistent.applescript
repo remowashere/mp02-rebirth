@@ -11,6 +11,8 @@ property adbPfad : ""
 property fastbootPfad : ""
 property notizen : {}
 property aufDeutsch : true
+property entsperrSeite : "https://github.com/remowashere/punkt-mp02-gen1-unlock"
+property startUmgestellt : false
 
 -- Sprache: Deutsch, wenn der Mac auf Deutsch steht (user locale beginnt mit "de"), sonst Englisch.
 on tx(deutsch, englisch)
@@ -25,6 +27,7 @@ on run
 	set adbPfad to ""
 	set fastbootPfad to ""
 	set notizen to {}
+	set startUmgestellt to false
 	try
 		hauptablauf()
 	on error meldung number nr
@@ -94,8 +97,13 @@ on einrichtung()
 	shq("rm -f " & quoted form of fortschrittDatei())
 	set zusatz to ""
 	if (count of notizen) > 0 then set zusatz to linefeed & linefeed & my tx("Hinweise:", "Notes:") & linefeed & zeilen(notizen)
+	if startUmgestellt then
+		set amTelefon to my tx("Jetzt am Telefon: Ersteinrichtung folgt automatisch.", "Now on the phone: first-time setup follows automatically.")
+	else
+		set amTelefon to my tx("Jetzt am Telefon: Menü › Ersteinrichtung öffnen.", "Now on the phone: open menu › First-time setup.")
+	end if
 	activate
-	display dialog my tx("Fertig. Dein MP02 ist eingerichtet.", "Done. Your MP02 is set up.") & zusatz & linefeed & linefeed & my tx("Tipps:", "Tips:") & linefeed & my tx("• Im Helfer die „Tastenhilfe“ einschalten, solange du die Tasten lernst.", "• Turn on “Key help” in Helper while you learn the keys.") & linefeed & my tx("• Sicherheit: Wenn alles läuft, am Telefon „USB-Debugging“ wieder ausschalten.", "• Security: once everything works, turn “USB debugging” off again on the phone.") & linefeed & my tx("• Rückgängig: Diesen Assistenten erneut öffnen und „Alles rückgängig machen“ wählen.", "• Undo: open this assistant again and choose “Undo everything”.") & linefeed & linefeed & my tx("Du kannst das Kabel jetzt abziehen.", "You can unplug the cable now.") buttons {my tx("Schließen", "Close")} default button 1 with title appTitel with icon note
+	display dialog my tx("Fertig. Dein MP02 ist eingerichtet.", "Done. Your MP02 is set up.") & zusatz & linefeed & linefeed & amTelefon & linefeed & my tx("(Uhrzeit, WLAN, Zuhause, Kalender, Kurzwahl … – alles am Telefon mit den Tasten.)", "(Time, Wi-Fi, home, calendar, speed dial … – all on the phone with the keys.)") & linefeed & linefeed & my tx("Tipps:", "Tips:") & linefeed & my tx("• Im Helfer die „Tastenhilfe“ einschalten, solange du die Tasten lernst.", "• Turn on “Key help” in Helper while you learn the keys.") & linefeed & my tx("• Sicherheit: Wenn alles läuft, am Telefon „USB-Debugging“ wieder ausschalten.", "• Security: once everything works, turn “USB debugging” off again on the phone.") & linefeed & my tx("• Rückgängig: Diesen Assistenten erneut öffnen und „Alles rückgängig machen“ wählen.", "• Undo: open this assistant again and choose “Undo everything”.") & linefeed & linefeed & my tx("Du kannst das Kabel jetzt abziehen.", "You can unplug the cable now.") buttons {my tx("Schließen", "Close")} default button 1 with title appTitel with icon note
 end einrichtung
 
 on akkuPruefen()
@@ -179,6 +187,7 @@ on appsAufspielen()
 	set progress completed steps to 0
 	set progress description to my tx("Schritt 5 von 8: Apps aufspielen", "Step 5 of 8: Installing apps")
 	ruheAbwarten()
+	if schonDa < anzahl then sperreProbe(apks)
 
 	set i to 1
 	repeat while i <= anzahl
@@ -197,6 +206,7 @@ on appsAufspielen()
 				set vor to laufzeit()
 			end if
 			set ergebnis to shq("t 600 \"$A\" install -r " & quoted form of (paketOrdner & "/apps/" & datei) & " 2>&1 | tail -1")
+			if ergebnis contains "INSTALL_FAILED_NOT_SUPPORT" then sperreMelden()
 			if ergebnis contains "Success" then
 				pausieren(pauseSek, my tx("App ", "App ") & i & my tx(" von ", " of ") & anzahl & my tx(" – Pause für den Akku", " – pause for the battery"))
 				set nach to laufzeit()
@@ -223,6 +233,27 @@ on appsAufspielen()
 	end repeat
 	set progress completed steps to anzahl
 end appsAufspielen
+
+-- Probe vor allen Apps: Punkts Firmware (ro.build.type=user) verweigert „adb install“ mit INSTALL_FAILED_NOT_SUPPORT
+-- (Sperre in PackageManagerShellCommand.isAllowed(), services.jar). Die kleinste App zuerst; bei Sperre klarer Abbruch.
+on sperreProbe(apks)
+	set liste to ""
+	repeat with a in apks
+		set liste to liste & " " & quoted form of ("apps/" & (contents of a))
+	end repeat
+	set probe to shq("cd " & quoted form of paketOrdner & " && ls -S" & liste & " 2>/dev/null | tail -1")
+	if probe is "" then return
+	set progress additional description to my tx("Probe: Lässt das Telefon eigene Apps zu?", "Test: does the phone accept your own apps?")
+	set ergebnis to shq("t 600 \"$A\" install -r " & quoted form of (paketOrdner & "/" & probe) & " 2>&1 | tail -3")
+	if ergebnis contains "INSTALL_FAILED_NOT_SUPPORT" then sperreMelden()
+end sperreProbe
+
+on sperreMelden()
+	activate
+	set antwort to button returned of (display dialog my tx("Dieses MP02 lässt noch keine eigenen Apps zu.", "This MP02 does not accept your own apps yet.") & linefeed & linefeed & my tx("Punkts Firmware sperrt das Aufspielen (Meldung INSTALL_FAILED_NOT_SUPPORT). Vorher muss das Telefon entsperrt werden: Bootloader entsperren, lk2nd, und die Installationssperre in services.jar aufheben.", "Punkt's firmware blocks installing (message INSTALL_FAILED_NOT_SUPPORT). The phone must be unlocked first: unlock the bootloader, lk2nd, and remove the install gate in services.jar.") & linefeed & linefeed & my tx("Die Anleitung dafür stammt von remowashere:", "The guide for this is by remowashere:") & linefeed & entsperrSeite & linefeed & linefeed & my tx("Danach den Assistenten erneut starten. Es wurde nichts verändert.", "Then start the assistant again. Nothing was changed.") buttons {my tx("Schließen", "Close"), my tx("Anleitung öffnen", "Open guide")} default button 2 with title appTitel with icon stop)
+	if antwort is my tx("Anleitung öffnen", "Open guide") then open location entsperrSeite
+	error number -128
+end sperreMelden
 
 on neustartErklaeren()
 	activate
@@ -252,7 +283,9 @@ on standardApps()
 		set end of notizen to my tx("• Startbildschirm, Telefon und Nachrichten wurden nicht umgestellt.", "• Home screen, phone and messages were not switched.")
 		return
 	end if
+	-- setzt auch die Home-Taste ab, damit keine Auswahl „Welche App?“ stehen bleibt
 	gem("standard_setzen >/dev/null 2>&1; true")
+	set startUmgestellt to true
 	activate
 	set antwort to button returned of (display dialog my tx("Sollen Punkts alte Apps ausgeblendet werden?", "Should Punkt's old apps be hidden?") & linefeed & linefeed & my tx("Betroffen: Startbildschirm, Telefon, SMS, Kontakte, Uhr, Notizen, Kalender – jeweils nur, wenn der neue Ersatz auf dem Telefon ist. Sie werden nicht gelöscht, nur versteckt. Mit „Alles rückgängig machen“ kommen sie zurück.", "Affected: home screen, phone, SMS, contacts, clock, notes, calendar – each only if its new replacement is on the phone. They are not deleted, only hidden. “Undo everything” brings them back.") buttons {my tx("Abbrechen", "Cancel"), my tx("Nein, sichtbar lassen", "No, keep visible"), my tx("Ja, ausblenden", "Yes, hide")} default button 3 cancel button 1 with title appTitel)
 	if antwort is my tx("Ja, ausblenden", "Yes, hide") then

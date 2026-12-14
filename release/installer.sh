@@ -90,9 +90,20 @@ dateien=""
 for f in apps/0_*.apk; do [ -f "$f" ] && dateien="$dateien $f"; done
 for a in $(namen); do [ -f "apps/$a.apk" ] && dateien="$dateien apps/$a.apk"; done
 alte_entfernen
+# Probe: Laesst das Telefon eigene Apps zu? Die kleinste App zuerst (Punkts Firmware sperrt „adb install“).
+probe=$(ls -S $dateien 2>/dev/null | tail -1)
+if [ -n "$probe" ]; then
+  tx "  Probe: $(basename "$probe" .apk) …" "  Test install: $(basename "$probe" .apk) …"
+  sperre_pruefen "$probe"
+  case $? in
+    1) echo; stopp "$(tx "Abbruch: erst das Telefon entsperren (Anleitung oben), dann den Assistenten erneut starten." "Stopped: unlock the phone first (guide above), then start the assistant again.")" ;;
+    2) echo "$SPERRE_AUSGABE" | tail -1 | sed 's/^/  /' ;;
+  esac
+fi
 for f in $dateien; do
   n=$(basename "$f" .apk); vor=$(up)
-  printf "  %-12s " "$n"; adb install -r "$f" 2>&1 </dev/null | tail -1
+  printf "  %-12s " "$n"; aus=$(adb install -r "$f" 2>&1 </dev/null); echo "$aus" | tail -1
+  case "$aus" in *INSTALL_FAILED_NOT_SUPPORT*) stopp "$(tx "Installationssperre aktiv. Anleitung: $ENTSPERREN_URL" "Install gate active. Guide: $ENTSPERREN_URL")" ;; esac
   sleep "$PAUSE"
   nach=$(up); { [ -z "$nach" ] || [ "$nach" -lt "$vor" ]; } && stopp "$(tx "Telefon ist neu gestartet. 5 Minuten warten und den Assistenten erneut starten." "The phone restarted. Wait 5 minutes and start the assistant again.")"
 done
@@ -115,11 +126,15 @@ fi
 
 echo; echo "${G}  $(tx "Fertig." "Done.")${A}"
 if [ "$MP02_SPRACHE" = de ]; then cat <<'TXT'
+  Jetzt am Telefon: Die Ersteinrichtung folgt automatisch (Uhrzeit, WLAN, Zuhause,
+  Kalender, Kurzwahl …). Spaeter jederzeit: Menue › Ersteinrichtung.
   Tipp: Helfer › Tastenhilfe einschalten, solange du die Tasten lernst.
   Sicherheit: Wenn alles laeuft, USB-Debugging wieder ausschalten.
   Rueckgaengig: deinstallieren.sh
 TXT
 else cat <<'TXT'
+  Now on the phone: first-time setup follows automatically (time, Wi-Fi, home,
+  calendar, speed dial …). Later any time: menu › First-time setup.
   Tip: turn on Helper › Key help while you learn the keys.
   Security: once everything works, turn USB debugging off again.
   Undo: deinstallieren.sh
