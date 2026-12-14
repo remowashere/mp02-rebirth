@@ -436,4 +436,7 @@
     <string name="system_sub">Wi-Fi, Bluetooth, date, language</string>
     <string name="language">Language</string>
     <string-array name="sprachen"><item>Deutsch</item><item>English</item></string-array>
+    <string name="display">Display</string>
+    <string name="sounds">Sounds</string>
+    <string name="alarms">Alarms</string>
 </resources>
