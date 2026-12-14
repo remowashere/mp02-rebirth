@@ -7,7 +7,7 @@ read -r -p "$(tx "Farben im Helfer auf Punkt-Grün gestellt? Enter = weiter " "C
 # Erst Punkts Apps wieder einschalten und zum Standard machen, dann unsere entfernen – nie ohne Startbildschirm/Telefon dastehen
 punkt_einschalten
 adb shell cmd package set-home-activity com.android.launcher3/.Launcher >/dev/null 2>&1
-adb shell cmd telecom set-default-dialer com.android.dialer >/dev/null 2>&1
+adb shell telecom set-default-dialer com.android.dialer >/dev/null 2>&1
 adb shell settings put secure sms_default_application com.android.mms
 adb shell settings put global mp02_farbe 0
 adb shell settings put secure accessibility_display_inversion_enabled 0
