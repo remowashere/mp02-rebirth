@@ -126,7 +126,7 @@ public class Einstellungen extends Activity {
                 if (it == null) return true;
                 String k = (String) it.tag;
                 if (k.equals("info")) return true;
-                if (k.equals("sys")) { try { startActivity(new android.content.Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception e) { } return true; }
+                if (k.equals("sys")) { try { startActivity(new android.content.Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } return true; }
                 if (k.equals("s3")) { merk = liste.selected(); seite = KUERZEL; fill(0); return true; }
                 if (k.startsWith("b") && seite == KUERZEL) { merkBereich = liste.selected(); bereich = Integer.parseInt(k.substring(1)); seite = TASTEN; fill(0); liste.status(Kuerzel.bereiche(this)[bereich]); return true; }
                 if (k.equals("s1") || k.equals("s2")) { merk = liste.selected(); seite = k.equals("s1") ? TELEFON : WEITERE; fill(0); return true; }
