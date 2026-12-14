@@ -16,7 +16,7 @@
     <string name="play">Play</string>
     <string name="view_photo">View photo</string>
     <string name="reply">Reply</string>
-    <string name="record_voice">Record voice message</string>
+    <string name="record_voice">Record voice message (hold 1)</string>
     <string name="refresh">Refresh</string>
     <string name="refreshing">Refreshing…</string>
     <string name="please_enter_message">Please enter a message</string>

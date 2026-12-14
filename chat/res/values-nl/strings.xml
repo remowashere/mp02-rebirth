@@ -16,7 +16,7 @@
     <string name="play">Afspelen</string>
     <string name="view_photo">Foto bekijken</string>
     <string name="reply">Antwoorden</string>
-    <string name="record_voice">Spraakbericht opnemen</string>
+    <string name="record_voice">Spraakbericht opnemen (1 lang)</string>
     <string name="refresh">Vernieuwen</string>
     <string name="refreshing">Vernieuwen…</string>
     <string name="please_enter_message">Typ eerst een bericht</string>

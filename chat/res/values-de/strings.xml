@@ -16,7 +16,7 @@
     <string name="play">Abspielen</string>
     <string name="view_photo">Foto ansehen</string>
     <string name="reply">Antworten</string>
-    <string name="record_voice">Sprachnachricht aufnehmen</string>
+    <string name="record_voice">Sprachnachricht aufnehmen (1 lang)</string>
     <string name="refresh">Aktualisieren</string>
     <string name="refreshing">Aktualisiert…</string>
     <string name="please_enter_message">Bitte Nachricht eingeben</string>

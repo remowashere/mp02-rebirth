@@ -203,12 +203,21 @@ public class MainActivity extends Activity {
         anzeige.setVisibility(m == AUFNAHME ? View.VISIBLE : View.GONE);
         bild.setVisibility(m == BILD ? View.VISIBLE : View.GONE);
         hinweis.setVisibility(m == LEER ? View.VISIBLE : View.GONE);
-        if (schreibt) { eingabe.requestFocus(); eingabe.setSelection(eingabe.getText().length()); }
-        else {
+        // Ausserhalb des Antwortfelds darf die Tastatur keine Verbindung zum (versteckten) Feld behalten: sonst faengt
+        // die Punkt-Tastatur * (Sonderzeichen) ab, bevor die App die Taste sieht.
+        android.view.inputmethod.InputMethodManager imm =
+            (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        eingabe.setFocusable(schreibt);
+        eingabe.setFocusableInTouchMode(schreibt);
+        if (schreibt) {
+            eingabe.requestFocus(); eingabe.setSelection(eingabe.getText().length());
+            imm.restartInput(eingabe);
+        } else {
             eingabe.hideKeyboard();
             View f = m == LISTE ? zeilen : m == FADEN ? fadenView : m == MENUE ? liste : m == AUFNAHME ? anzeige : m == BILD ? bild : hinweis;
             f.setFocusable(true);
             f.requestFocus();
+            imm.restartInput(f);
         }
     }
 
@@ -597,6 +606,22 @@ public class MainActivity extends Activity {
         return super.dispatchKeyEvent(e);
     }
 
+    int schreibenBeimLoslassen = -1;
+
+    @Override public boolean onKeyLongPress(int c, KeyEvent e) {
+        if (c == KeyEvent.KEYCODE_1 && modus == FADEN) { aufnahmeStart(); return true; }
+        return super.onKeyLongPress(c, e);
+    }
+
+    @Override public boolean onKeyUp(int c, KeyEvent e) {
+        if (c == schreibenBeimLoslassen) {
+            schreibenBeimLoslassen = -1;
+            if (modus == FADEN) schreiben();
+            return true;
+        }
+        return super.onKeyUp(c, e);
+    }
+
     @Override public boolean onKeyDown(int c, KeyEvent e) {
         switch (modus) {
             case LISTE:
@@ -614,10 +639,11 @@ public class MainActivity extends Activity {
             case FADEN:
                 switch (c) {
                     case KeyEvent.KEYCODE_DPAD_UP: if (!fadenView.bewegen(-1)) ladeAelter(); return true;
-                    case KeyEvent.KEYCODE_DPAD_DOWN: if (!fadenView.bewegen(1)) schreiben(); return true;
+                    // Antwortfeld erst beim Loslassen oeffnen: sonst bekommt die Tastatur das Loslassen (# oeffnet dort ein Menue)
+                    case KeyEvent.KEYCODE_DPAD_DOWN: if (!fadenView.bewegen(1)) { e.startTracking(); schreibenBeimLoslassen = c; } return true;
                     case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: nachrichtMenue(); return true;
-                    case KeyEvent.KEYCODE_POUND: schreiben(); return true;
-                    case KeyEvent.KEYCODE_STAR: aufnahmeStart(); return true;
+                    case KeyEvent.KEYCODE_POUND: e.startTracking(); schreibenBeimLoslassen = c; return true;
+                    case KeyEvent.KEYCODE_1: e.startTracking(); return true; // lang: Sprachnachricht (Mikrofon auf der 1)
                     case KeyEvent.KEYCODE_BACK: if (play != null) { spielStop(); melde(getString(R.string.stopped)); } else schliessen(); return true;
                 }
                 break;
@@ -635,7 +661,7 @@ public class MainActivity extends Activity {
                 break;
             case AUFNAHME:
                 switch (c) {
-                    case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_STAR: aufnahmeSenden(); return true;
+                    case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: aufnahmeSenden(); return true;
                     case KeyEvent.KEYCODE_BACK: aufnahmeVerwerfen(); melde(getString(R.string.discarded)); return true;
                 }
                 return true;
