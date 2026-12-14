@@ -153,7 +153,7 @@ footer p{margin:0 0 .5em;max-width:60em}
 
 <section id="anleitung"><div class="w">
   <h2>Anleitung</h2>
-  <p class="t dim" style="margin:0 0 40px">Punkt hat seine Tastenkürzel nie richtig erklärt. Hier stehen alle, die alten und die neuen. Auf dem Telefon: Helfer › Tastenkürzel.</p>
+  <p class="t dim" style="margin:0 0 40px">Punkt hat seine Tastenkürzel nie richtig erklärt. Hier stehen alle, die alten und die neuen.</p>
   <div class="kb" id="kb"></div>
 </div></section>
 
@@ -168,10 +168,10 @@ footer p{margin:0 0 .5em;max-width:60em}
     <li><div><h3>adb installieren</h3><p>Das Programm, über das der Rechner mit dem Telefon spricht.</p><pre><button class="cp" type="button">Kopieren</button><code>brew install android-platform-tools   # Mac
 sudo apt install adb                   # Linux</code></pre></div></li>
     <li><div><h3>Installer starten</h3><p>Paket entpacken und im Terminal starten.</p><pre><button class="cp" type="button">Kopieren</button><code>cd mp02-rebirth-0.1 && bash installer.sh</code></pre></div></li>
-    <li><div><h3>Danach</h3><p>Am Telefon startet die Ersteinrichtung von selbst: Uhrzeit, WLAN, Zuhause, Wetter, Kalender, Kurzwahl, Wecker – alles mit den Tasten, jeder Schritt lässt sich überspringen. Zum Lernen der Tasten Helfer › Tastenhilfe einschalten. Wenn alles läuft, USB-Debugging wieder ausschalten.</p></div></li>
+    <li><div><h3>Danach</h3><p>Am Telefon startet die Ersteinrichtung von selbst: Uhrzeit, WLAN, Zuhause, Wetter, Kalender, Kurzwahl, Wecker – alles mit den Tasten, jeder Schritt lässt sich überspringen. Zum Lernen der Tasten Einstellungen › Weitere › Tastenhilfe einschalten. Wenn alles läuft, USB-Debugging wieder ausschalten.</p></div></li>
   </ol>
   <div class="stufen">
-    <div><h3>Stufe 1: Apps und Einstellungen</h3><p>Die Apps, der Helfer, schnellere Menüs, Lautlos mit Vibration und die Akku-Einstellungen. Das erledigt der Installer – auf einem entsperrten Telefon mit aufgehobener Installationssperre (<a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">Anleitung von remowashere</a>).</p></div>
+    <div><h3>Stufe 1: Apps und Einstellungen</h3><p>Die Apps, die Einstellungen, schnellere Menüs, Lautlos mit Vibration und die Akku-Einstellungen. Das erledigt der Installer – auf einem entsperrten Telefon mit aufgehobener Installationssperre (<a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">Anleitung von remowashere</a>).</p></div>
     <div><h3>Stufe 2: System</h3><p>Erster Tastendruck, Tiefschlaf, Sensor und Uhr, Anrufliste, SMS-Bedienung. Nur mit entsperrtem Bootloader und einer eigenen Sicherung. Die Skripte ändern die Abbilder des eigenen Telefons; Punkt-Software verteile ich nicht.</p></div>
   </div>
 </div></section>
@@ -212,15 +212,16 @@ const FX=[
   ['Der erste Tastendruck zählt','Punkt hatte Android im Touchscreen-Modus gelassen. Deshalb verschluckte das Menü oft den ersten Druck.'],
   ['Schnellere Menüs','Punkts Übergänge liefen träge. Sie bleiben, brauchen aber nur noch die halbe Zeit.'],
   ['Helligkeit einstellbar','Punkt bot keinen Regler. Jetzt fünf Stufen, die unterste dunkler, als Punkt es erlaubte.'],
-  ['Automatische Sperre','Punkts Einstellung setzte nur die Bildschirmzeit und zeigte bei unbekannten Werten „Nie“. Der Helfer stellt 15 bis 120 Sekunden richtig ein.'],
+  ['Automatische Sperre','Punkts Einstellung setzte nur die Bildschirmzeit und zeigte bei unbekannten Werten „Nie“. Die Einstellungen stellen 15 bis 120 Sekunden richtig ein.'],
   ['Lange SMS bearbeiten','Der Cursor ließ sich nur Zeichen für Zeichen bewegen. Hoch und runter springen jetzt zeilenweise.'],
   ['Lautlos mit Vibration','Lautlos im Statusmenü nahm die Vibration mit weg. Jetzt vibriert das Telefon weiter.',T],
-  ['Bessere Tastatur','TT9 ersetzt Punkts Eingabe: Wörterbuch exportierbar, Modi verlässlich, Großschreibung abschaltbar.'],
+  ['Bessere Tastatur','TT9 ersetzt Punkts Eingabe: verlässliche Modi (deutsch, abc, 123 mit #), Wörterbuch exportierbar. Eigene Fassung im Punkt-Look: Leiste in Grün, Schwarz oder Hell wie das Telefon, ohne Klammern und Trennstriche.',T],
+  ['Uhrzeit nach dem Neustart','Das MP02 vergisst beim Ausschalten die Uhrzeit; der Sperrbildschirm zeigte 0:00 am 1. Januar. Jetzt holt das Telefon die Zeit, sobald WLAN da ist, und der Startbildschirm zeigt bis dahin --:--.'],
   ['Deutsche Texte','Fehlende und falsche Übersetzungen in Punkts Apps sind ergänzt und berichtigt.'],
   ['Alle Töne als Wecker','Alle 48 Punkt-Töne lassen sich jetzt als Weckton wählen.'],
   ['Akkustand in Prozent','Die Statusleiste zeigte nur das Symbol.',T],
   ['Sperrtöne abschaltbar','Die Töne beim Sperren und Entsperren ließen sich nicht ausstellen.',T],
-  ['Tastenkürzel erklärt','Punkt hat seine Kürzel nie vollständig beschrieben. Sie stehen unten und auf dem Telefon.',T]]],
+  ['Tastenkürzel erklärt','Punkt hat seine Kürzel nie vollständig beschrieben. Sie stehen unten.',T]]],
  ['Punkts Fehler: Akku',[
   ['Bewegungssensor schläft','Punkts Startbildschirm hielt ihn für eine versteckte Umdreh-Funktion ständig wach, rund hundert Weckrufe pro Sekunde. Gemessen jetzt: keiner.'],
   ['Uhr einmal pro Minute','Die Uhr auf dem Sperrbildschirm fragte jede Sekunde Zeit, Netz und Akku ab. Jetzt nur zum Minutenwechsel.'],
@@ -240,18 +241,22 @@ const FX=[
   ['Helligkeit nach Tageszeit','Ohne Lichtsensor rechnet das Telefon mit dem Sonnenstand: tags hell, nachts dunkel.'],
   ['Farben','Punkt-Grün, Schwarz oder Hell.',T],
   ['Ruhemodus','Ein Schalter nimmt Daten, WLAN und Bluetooth weg. Anrufe und SMS kommen durch, auf Wunsch nur von Favoriten.',T],
-  ['Ladehinweis bei 80 Prozent','Der Helfer vibriert und erinnert ans Abstecken.',T],
+  ['Ladehinweis bei 80 Prozent','Das Telefon vibriert und erinnert ans Abstecken.',T],
   ['Hochheben nimmt an','Auf Wunsch reicht es, das klingelnde Telefon ans Ohr zu nehmen.',T],
   ['Einen Wecker auslassen','Der nächste Wecker fällt aus, die Wiederholung bleibt.',T],
   ['Sanft wecken und Schlafenszeit','Leiser Vorwecker, anschwellender Ton und abends Ruhe mit dunklem, warmem Bildschirm.',T],
   ['Kalender erinnert','Der Kalender zeigt wiederkehrende Termine vollständig und erinnert zur eingestellten Zeit.',T],
   ['SMS sichern','Alle SMS als Tabelle im Download-Ordner.',T],
-  ['Standort ohne GPS','Ortung über WLAN-Netze und Funkzelle, einmal auf Knopfdruck.',T]]],
+  ['Standort ohne GPS','Ortung über WLAN-Netze und Funkzelle, einmal auf Knopfdruck.',T],
+  ['Einstellungen an einem Ort','In Punkts Reihenfolge, die neuen Einstellungen eingereiht. Mehrstufige Werte als Auswahlliste statt Durchschalten; Punkts eigene Seiten wie die Zeitzonen-Weltkarte direkt erreichbar.'],
+  ['Systemsprache wählbar','Deutsch oder Englisch für das ganze Telefon, auch für Punkts Apps.',T],
+  ['Zugang am Rechner eingeben','Apple-ID und App-Passwort für den Kalender am Mac tippen statt auf den Zifferntasten.',T]]],
  ['Neue Apps',[
   ['Wetter, Diktat','Am Gerät geprüft. Vorhersage mit 24-Stunden-Kurve und Sprachnotizen mit einer Taste.'],
   ['Karte, Abfahrten, Hören','Karte mit Fußwegen, Abfahrtstafeln und Verbindungen, Hörbücher, Podcasts und Radio.',T],
   ['Kalender, Tickets, Codes','Termine über CalDAV, Tickets offline und Codes für die Zwei-Faktor-Anmeldung.',T],
-  ['Fokus, Anki, Helfer','Atmen und Pomodoro, Karteikarten und alle neuen Einstellungen an einem Ort.',T],
+  ['Fokus, Anki, Listen','Klangräume, Atmen und Pomodoro, Karteikarten über AnkiDroid und Listen.',T],
+  ['Chat (eigener Server)','Signal, Telegram und Co. über den eigenen Matrix-Server; die Verschlüsselung bleibt auf dem Server. Beitrag von remowashere.',T],
   ['Start, Telefon, Kontakte','Aufgebaut wie Punkts eigene, mit denselben Abläufen, ohne deren Fehler.',T],
   ['Nachrichten, Wecker, Notizen','SMS als Verlauf mit Vorlagen, Wecker mit Timer und Stoppuhr, Notizen als einfache Dateien.',T]]]
 ];
@@ -333,7 +338,7 @@ const APPS=[
  ['Fokus',liste([['Atmen','6 Atemzüge pro Minute · 4/6'],['Meditation 10'],['Meditation 20'],['Pomodoro']],0),'Atmen mit einstellbarem Tempo und Vibration, Meditation und Pomodoro.'],
  ['Anki',liste([['Französisch','12 neu · 30 fällig'],['Hauptstädte'],['Chemie › Elemente']],0),'Karteikarten über AnkiDroid, abgeglichen mit AnkiWeb. Punkt zeigt die Antwort, 1 bis 4 bewerten.'],
  ['Wecker',liste([['Wecker','06:30 Wochentage'],['Timer'],['Stoppuhr']],0),'Wecker, Timer und Stoppuhr. Alle Punkt-Töne als Weckton, auf Wunsch sanft lauter werdend.'],
- ['Helfer',liste([['Helligkeit','3 von 5'],['Farben'],['Warmes Licht'],['Bildschirm aus nach']],0),'Helligkeit, warmes Licht, Farben, Ruhemodus, Lautlos, Telefon-Einstellungen, Tastenhilfe und die Anleitung.']
+ ['Einstellungen',liste([['Konnektivität'],['Datum und Zeit'],['Präferenzen'],['Töne'],['Ruhemodus','aus']],2),'Aufgebaut wie Punkts Einstellungen: Konnektivität, Datum und Zeit, Präferenzen, Töne, Anrufe und so fort, mit Helligkeit, Farben, warmem Licht, Ruhemodus und Sprache an ihrem Platz.']
 ];
 document.getElementById('appl').innerHTML=APPS.map(([t,h,d])=>'<div><div class="scr" role="img" aria-label="Bildschirm der App '+t+' (nachgebaut)"><div class="in" aria-hidden="true">'+h+'</div></div><h3>'+t+'</h3><p>'+esc(d)+'</p></div>').join('');
 

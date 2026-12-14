@@ -154,7 +154,7 @@ footer p{margin:0 0 .5em;max-width:60em}
 
 <section id="anleitung"><div class="w">
   <h2>Keys</h2>
-  <p class="t dim" style="margin:0 0 40px">Punkt never properly explained its shortcuts. Here they all are, the old ones and the new ones. On the phone: Helfer › Tastenkürzel.</p>
+  <p class="t dim" style="margin:0 0 40px">Punkt never properly explained its shortcuts. Here they all are, the old ones and the new ones.</p>
   <div class="kb" id="kb"></div>
 </div></section>
 
@@ -169,10 +169,10 @@ footer p{margin:0 0 .5em;max-width:60em}
     <li><div><h3>Install adb</h3><p>The program the computer uses to talk to the phone.</p><pre><button class="cp" type="button">Copy</button><code>brew install android-platform-tools   # Mac
 sudo apt install adb                   # Linux</code></pre></div></li>
     <li><div><h3>Start the installer</h3><p>Unpack the package and start it in the terminal.</p><pre><button class="cp" type="button">Copy</button><code>cd mp02-rebirth-0.1 && bash installer.sh</code></pre></div></li>
-    <li><div><h3>Afterwards</h3><p>The first-time setup starts on the phone by itself: time, Wi-Fi, home, weather, calendar, speed dial, alarms – all with the keys, every step can be skipped. To learn the keys, turn on Helfer › Tastenhilfe. Once everything runs, turn USB debugging off again.</p></div></li>
+    <li><div><h3>Afterwards</h3><p>The first-time setup starts on the phone by itself: time, Wi-Fi, home, weather, calendar, speed dial, alarms – all with the keys, every step can be skipped. To learn the keys, turn on Settings › More › Key help. Once everything runs, turn USB debugging off again.</p></div></li>
   </ol>
   <div class="stufen">
-    <div><h3>Stage 1: Apps and settings</h3><p>The apps, the Helfer (helper), faster menus, silent with vibration and the battery settings. The installer takes care of this – on an unlocked phone with the install gate patched (<a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">guide by remowashere</a>).</p></div>
+    <div><h3>Stage 1: Apps and settings</h3><p>The apps, the settings, faster menus, silent with vibration and the battery settings. The installer takes care of this – on an unlocked phone with the install gate patched (<a href="https://github.com/remowashere/punkt-mp02-gen1-unlock" rel="noopener">guide by remowashere</a>).</p></div>
     <div><h3>Stage 2: System</h3><p>First key press, deep sleep, sensor and clock, call log, SMS editing. Only with an unlocked bootloader and your own backup. The scripts modify the images of your own phone; I don’t distribute Punkt software.</p></div>
   </div>
 </div></section>
@@ -213,15 +213,16 @@ const FX=[
   ['The first key press counts','Punkt had left Android in touchscreen mode. That’s why the menu often swallowed the first press.'],
   ['Faster menus','Punkt’s transitions were sluggish. They stay, but take only half the time now.'],
   ['Adjustable brightness','Punkt offered no slider. Now five levels, the lowest darker than Punkt allowed.'],
-  ['Auto lock','Punkt’s setting only set the screen timeout and showed “Never” for unknown values. The Helfer sets 15 to 120 seconds properly.'],
+  ['Auto lock','Punkt’s setting only set the screen timeout and showed “Never” for unknown values. Settings set 15 to 120 seconds properly.'],
   ['Editing long SMS','The cursor could only be moved character by character. Up and down now jump line by line.'],
   ['Silent with vibration','Silent in the status menu took the vibration away too. Now the phone keeps vibrating.',T],
-  ['Better keyboard','TT9 replaces Punkt’s input: exportable dictionary, reliable modes, capitalisation can be switched off.'],
+  ['Better keyboard','TT9 replaces Punkt’s input: reliable modes (predictive, abc, 123 with #), exportable dictionary. Our own build in Punkt’s look: the bar follows the phone’s green, black or light scheme, no brackets, no separators.',T],
+  ['Time after a restart','The MP02 forgets the time when switched off; the lock screen showed 0:00 on 1 January. Now the phone fetches the time as soon as Wi-Fi is up, and the home screen shows --:-- until then.'],
   ['German texts','Missing and wrong translations in Punkt’s apps are filled in and corrected.'],
   ['All tones as alarm','All 48 Punkt tones can now be chosen as alarm sound.'],
   ['Battery in percent','The status bar only showed the icon.',T],
   ['Lock sounds can be switched off','The sounds on locking and unlocking couldn’t be turned off.',T],
-  ['Shortcuts explained','Punkt never fully described its shortcuts. They are below and on the phone.',T]]],
+  ['Shortcuts explained','Punkt never fully described its shortcuts. They are below.',T]]],
  ['Punkt’s bugs: battery',[
   ['Motion sensor sleeps','Punkt’s home screen kept it awake all the time for a hidden flip-over feature, around a hundred wakeups per second. Measured now: none.'],
   ['Clock once a minute','The lock screen clock queried time, network and battery every second. Now only when the minute changes.'],
@@ -241,18 +242,22 @@ const FX=[
   ['Brightness by time of day','Without a light sensor the phone goes by the position of the sun: bright by day, dark at night.'],
   ['Colours','Punkt green, black or light.',T],
   ['Quiet mode','One switch takes away data, Wi-Fi and Bluetooth. Calls and SMS get through, only from favourites if you want.',T],
-  ['Charging reminder at 80 percent','The Helfer vibrates and reminds you to unplug.',T],
+  ['Charging reminder at 80 percent','The phone vibrates and reminds you to unplug.',T],
   ['Lift to answer','If you want, it’s enough to raise the ringing phone to your ear.',T],
   ['Skip one alarm','The next alarm is skipped, the repetition stays.',T],
   ['Gentle wake-up and bedtime','Quiet pre-alarm, swelling tone, and in the evening calm with a dark, warm screen.',T],
   ['Calendar reminds you','The calendar shows recurring events completely and reminds you at the set time.',T],
   ['Back up SMS','All SMS as a spreadsheet in the Download folder.',T],
-  ['Location without GPS','Positioning via Wi-Fi networks and cell tower, once at the press of a key.',T]]],
+  ['Location without GPS','Positioning via Wi-Fi networks and cell tower, once at the press of a key.',T],
+  ['Settings in one place','In Punkt’s order, with the new settings slotted in. Multi-step values as a choice list instead of cycling; Punkt’s own pages such as the time-zone world map open directly.'],
+  ['System language','German or English for the whole phone, Punkt’s apps included.',T],
+  ['Accounts typed on the computer','Apple ID and app password for the calendar typed on the Mac instead of the number keys.',T]]],
  ['New apps',[
   ['Weather, Dictation','Checked on the device. Forecast with a 24-hour curve, and voice notes with one key.'],
   ['Map, Departures, Listen','Map with walking routes, departure boards and connections, audiobooks, podcasts and radio.',T],
   ['Calendar, Tickets, Codes','Events via CalDAV, tickets offline and codes for two-factor sign-in.',T],
-  ['Focus, Anki, Helfer','Breathing and pomodoro, flashcards, and all the new settings in one place.',T],
+  ['Focus, Anki, Lists','Soundscapes, breathing and pomodoro, flashcards via AnkiDroid, and lists.',T],
+  ['Chat (own server)','Signal, Telegram & co. through your own Matrix server; encryption stays on the server. Contributed by remowashere.',T],
   ['Home, Phone, Contacts','Built like Punkt’s own, with the same flows, without their bugs.',T],
   ['Messages, Alarm, Notes','SMS as a thread with templates, alarm with timer and stopwatch, notes as plain files.',T]]]
 ];
@@ -334,7 +339,7 @@ const APPS=[
  ['Focus',liste([['Atmen','6 Atemzüge pro Minute · 4/6'],['Meditation 10'],['Meditation 20'],['Pomodoro']],0),'Breathing at an adjustable pace with vibration, meditation and pomodoro.'],
  ['Anki',liste([['Französisch','12 neu · 30 fällig'],['Hauptstädte'],['Chemie › Elemente']],0),'Flashcards via AnkiDroid, synced with AnkiWeb. The Punkt key shows the answer, 1 to 4 rate it.'],
  ['Alarm',liste([['Wecker','06:30 Wochentage'],['Timer'],['Stoppuhr']],0),'Alarm, timer and stopwatch. All Punkt tones as alarm sound, gently getting louder if you want.'],
- ['Helfer',liste([['Helligkeit','3 von 5'],['Farben'],['Warmes Licht'],['Bildschirm aus nach']],0),'Brightness, warm light, colours, quiet mode, silent, phone settings, key help and the manual.'],
+ ['Settings',liste([['Connectivity'],['Date and time'],['Preferences'],['Sounds'],['Quiet mode','off']],2),'Built like Punkt’s settings: connectivity, date and time, preferences, sounds, calls and so on, with brightness, colours, warm light, quiet mode and language in their place.'],
 ];
 document.getElementById('appl').innerHTML=APPS.map(([t,h,d])=>'<div><div class="scr" role="img" aria-label="Screen of the '+t+' app (recreated)"><div class="in" aria-hidden="true">'+h+'</div></div><h3>'+t+'</h3><p>'+esc(d)+'</p></div>').join('');
 
