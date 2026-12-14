@@ -54,6 +54,7 @@ logs/
 *.log
 shots/
 *.png
+!bold/screens/*.png
 
 # Systemdateien
 .DS_Store

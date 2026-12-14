@@ -84,6 +84,8 @@ public final class Punkt {
     public static final class Item {
         public final String text, sub;
         public final Object tag;
+        /** optional: kurzer Wert rechts in der Zeile (z. B. Zaehler), null = keiner */
+        public String rechts;
         public Item(String text, String sub, Object tag) { this.text = text; this.sub = sub; this.tag = tag; }
         public Item(String text) { this(text, null, null); }
     }
@@ -144,6 +146,7 @@ public final class Punkt {
         }
 
         public int selected() { return sel; }
+        public List<Item> items() { return new ArrayList<>(items); }
         public Item current() { return sel < items.size() ? items.get(sel) : null; }
         public int size() { return items.size(); }
 
@@ -250,6 +253,15 @@ public final class Punkt {
             if (laufRunden < 2 && laeuft) postDelayed(lauf, jetzt < laufSeit ? laufSeit - jetzt : LAUF_TAKT);
         }
 
+        /** Zeichnet it.rechts rechtsbuendig; gibt die belegte Breite zurueck (0 ohne Wert). */
+        private float rechts(Canvas c, Item it, float w, float y, float groesse, int farbe) {
+            if (it.rechts == null || it.rechts.isEmpty()) return 0;
+            p.setTextSize(groesse); p.setColor(farbe);
+            float b = p.measureText(it.rechts);
+            c.drawText(it.rechts, w - 8 * k - b, y, p);
+            return b + 14 * k;
+        }
+
         @Override protected void onWindowVisibilityChanged(int v) { super.onWindowVisibilityChanged(v); if (v == VISIBLE) invalidate(); else removeCallbacks(lauf); }
         @Override protected void onDetachedFromWindow() { removeCallbacks(lauf); super.onDetachedFromWindow(); }
 
@@ -268,7 +280,8 @@ public final class Punkt {
                 if (i == sel) {
                     y = top + FOCUS_H * k * 0.74f;
                     p.setTextSize(FOCUS_T * k); p.setColor(FG);
-                    c.drawText(fit(p, it.text, w - FOCUS_X - 6), FOCUS_X, y, p);
+                    float rb = rechts(c, it, w, y, FOCUS_T * 0.8f * k, FG);
+                    c.drawText(fit(p, it.text, w - FOCUS_X - 6 - rb), FOCUS_X, y, p);
                     if (it.sub != null && !it.sub.isEmpty()) unterzeile(c, it.sub, w, y);
                     continue;
                 }
@@ -277,8 +290,9 @@ public final class Punkt {
                 else y = top + FOCUS_H * k + subExtra + (i - sel - 1) * ROW_H * k + ROW_H * k * 0.78f;
                 if (y < -ROW_H || y > getHeight() + ROW_H) continue;
                 if (y + 7 * k > getHeight() - (hasHint ? 22 * k : 0)) continue; // halb abgeschnittene Zeile am unteren Rand weglassen
+                float rb = rechts(c, it, w, y, ROW_T * k, DIM);
                 p.setTextSize(ROW_T * k); p.setColor(DIM);
-                c.drawText(fit(p, it.text, w - ROW_X - 6), ROW_X, y, p);
+                c.drawText(fit(p, it.text, w - ROW_X - 6 - rb), ROW_X, y, p);
             }
             if (trenner > 0 && trenner <= items.size()) {
                 int t = trenner - 1; // Linie unter diesem Eintrag
