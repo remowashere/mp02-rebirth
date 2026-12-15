@@ -31,7 +31,7 @@ import java.util.List;
  * aus der Android-Agenda, Wetter aus /sdcard/MP02/wetter.txt (schreibt die Wetter-App).
  * Kein Netz, kein Dauerdienst: gelesen wird in zaehlen() (Rueckkehr, Einschalten, Aenderungen) und hoechstens
  * alle 10 Minuten zur Minute; gezeichnet nur zur Minute und bei Aenderungen.
- * Vorfuehrdaten (nur fuer Bildschirmfotos, sichtbar als DEMO): adb shell am start -n gh.remowashere.bold/.Bold --ez demo true [--ei gesicht 0-4]
+ * Vorfuehrdaten (nur fuer Bildschirmfotos, sichtbar als DEMO): adb shell am start -n gh.remowashere.bold/.Bold --ez demo true [--ei gesicht 0-5]
  */
 public class Bold extends Start {
     static final String CHAT = "de.schlenstedt.mp02.chat";

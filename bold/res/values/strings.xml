@@ -160,6 +160,7 @@
         <item>Daily</item>
         <item>Signature</item>
         <item>Adaptive</item>
+        <item>The Gate</item>
     </string-array>
     <string name="face_alarm">ALARM</string>
     <string name="face_signal">SIGNAL</string>

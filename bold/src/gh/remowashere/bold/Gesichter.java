@@ -17,12 +17,12 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Die Ruhebildschirme ("Phonefaces") nach den Vorlagen 04–11: Swiss, Instrument, Daily, Signature, Adaptive.
+ * Die Ruhebildschirme ("Phonefaces") nach den Vorlagen 04–11: Swiss, Instrument, Daily, Signature, Adaptive, The Gate.
  * Gezeichnet in 320×240 und auf die echte Breite skaliert; Grundlinien wie in den SVGs. Fehlende Daten werden
  * weggelassen, nie erfunden. Der Grund folgt dem Farbschema (Punkt-Gruen / Schwarz / Hell = Umkehr).
  */
 final class Gesichter {
-    static final int SWISS = 0, INSTRUMENT = 1, DAILY = 2, SIGNATURE = 3, ADAPTIVE = 4, ANZAHL = 5; // Modular (07) bewusst weggelassen: Kacheln ohne Bedienung verwirren
+    static final int SWISS = 0, INSTRUMENT = 1, DAILY = 2, SIGNATURE = 3, ADAPTIVE = 4, GATE = 5, ANZAHL = 6; // Modular (07) bewusst weggelassen: Kacheln ohne Bedienung verwirren
     static final int FG = 0xffeeeeee, HELL = 0xfff3f3f3, SEK = 0xffaaaaaa, SEK2 = 0xffbbbbbb, TER = 0xff888888, TER2 = 0xff999999,
         LINIE = 0xff333333, LINIE2 = 0xff444444, AKZENT = 0xffffb157;
     /** Termin gilt als "gleich" (Adaptive), wenn er in so vielen Minuten beginnt oder laeuft. */
@@ -206,6 +206,7 @@ final class Gesichter {
             case INSTRUMENT: instrument(c, s); break;
             case DAILY: daily(c, s); break;
             case ADAPTIVE: adaptive(c, s); break;
+            case GATE: gate(c, s); break;
             default: signature(c, s);
         }
         if (demo) text(c, "DEMO", 160, 10, 8, AKZENT, mono, 1, 1);
@@ -428,6 +429,17 @@ final class Gesichter {
                 text(c, n > 99 ? "99+" : String.valueOf(n), 303, y, 19, AKZENT, normal, 0, 2);
             }
         }
+        appsZeichen(c, SEK);
+    }
+
+    /** The Gate: ruhiger "Tresor"-Ruhebildschirm — grosse leichte Uhr, Datum, feine Linie.
+     *  Bewusst minimal (kein Kopf/Status, Remos Wunsch "strak"); die Apps-Punkte unten wie bei Swiss/Adaptive. */
+    void gate(Canvas c, Stand s) {
+        String t = uhrText(s);
+        float g = passend(t, 110, leicht, -6f / 110, 300);
+        text(c, t, 160, 130, g, HELL, leicht, -6f / 110 * g, 1);
+        if (gestellt(s)) text(c, langDatum(s), 160, 158, 14, TER, normal, 0, 1);
+        linie(c, 120, 200, 178, LINIE2);
         appsZeichen(c, SEK);
     }
 }
