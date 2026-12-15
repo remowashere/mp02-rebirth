@@ -54,6 +54,7 @@ func (g *gateway) routes() http.Handler {
 	mux.HandleFunc("GET /v1/rooms/{room}/messages", g.auth(g.hMessages))
 	mux.HandleFunc("POST /v1/rooms/{room}/send", g.auth(g.hSend))
 	mux.HandleFunc("POST /v1/rooms/{room}/voice", g.auth(g.hVoice))
+	mux.HandleFunc("POST /v1/transcribe", g.auth(g.hTranscribe))
 	mux.HandleFunc("POST /v1/rooms/{room}/read", g.auth(g.hRead))
 	mux.HandleFunc("GET /v1/media/{room}/{event}", g.auth(g.hMedia))
 	mux.HandleFunc("GET /v1/wait", g.auth(g.hWait))

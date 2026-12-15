@@ -43,17 +43,34 @@ type config struct {
 	IPHeader   string // header with the client IP set by your reverse proxy (e.g. CF-Connecting-IP, X-Real-IP); empty = connection address
 	AllowAll   bool   // also show rooms without a bridge (DMs, groups)
 	Debug      bool
+
+	// Dictation (speech to text). The backend is any OpenAI-compatible
+	// transcription server (…/v1/audio/transcriptions): locally a faster-whisper
+	// container on the same network, or an online model. Switching between them is
+	// just these three variables; the phone never changes. Empty URL = dictation off.
+	STTURL      string // base URL, e.g. http://mp02-stt:8000 (local) or https://api.openai.com (online)
+	STTKey      string // bearer token for the backend; empty for the local sidecar
+	STTModel    string // model id, e.g. Systran/faster-whisper-base (local) or whisper-1 (OpenAI)
+	STTLang     string // language hint, e.g. "nl"; empty = auto-detect
+	STTHotwords string // bias words sent as the faster-whisper "hotwords" field (names/terms); empty = none
+	STTVad      string // "true"/"1": send vad_filter=true (strips silence, fewer hallucinations); empty = not sent
 }
 
 func loadConfig() config {
 	return config{
-		Homeserver: os.Getenv("MP02GW_HOMESERVER"),
-		DataDir:    envOr("MP02GW_DATA", "./data"),
-		PickleKey:  os.Getenv("MP02GW_PICKLE_KEY"),
-		Listen:     envOr("MP02GW_LISTEN", "127.0.0.1:8090"),
-		IPHeader:   os.Getenv("MP02GW_IP_HEADER"),
-		AllowAll:   os.Getenv("MP02GW_ALLOW_ALL") == "1",
-		Debug:      os.Getenv("MP02GW_DEBUG") == "1",
+		Homeserver:  os.Getenv("MP02GW_HOMESERVER"),
+		DataDir:     envOr("MP02GW_DATA", "./data"),
+		PickleKey:   os.Getenv("MP02GW_PICKLE_KEY"),
+		Listen:      envOr("MP02GW_LISTEN", "127.0.0.1:8090"),
+		IPHeader:    os.Getenv("MP02GW_IP_HEADER"),
+		AllowAll:    os.Getenv("MP02GW_ALLOW_ALL") == "1",
+		Debug:       os.Getenv("MP02GW_DEBUG") == "1",
+		STTURL:      os.Getenv("MP02GW_STT_URL"),
+		STTKey:      os.Getenv("MP02GW_STT_KEY"),
+		STTModel:    envOr("MP02GW_STT_MODEL", "Systran/faster-whisper-base"),
+		STTLang:     os.Getenv("MP02GW_STT_LANG"),
+		STTHotwords: os.Getenv("MP02GW_STT_HOTWORDS"),
+		STTVad:      os.Getenv("MP02GW_STT_VAD"),
 	}
 }
 
