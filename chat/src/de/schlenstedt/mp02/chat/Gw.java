@@ -102,7 +102,11 @@ final class Gw {
     }
 
     JSONObject post(String pfad, String typ, byte[] body) throws Exception {
-        HttpURLConnection h = oeffnen(pfad, 60000);
+        return post(pfad, typ, body, 60000);
+    }
+
+    JSONObject post(String pfad, String typ, byte[] body, int leseMs) throws Exception {
+        HttpURLConnection h = oeffnen(pfad, leseMs);
         h.setDoOutput(true);
         h.setRequestMethod("POST");
         h.setRequestProperty("Content-Type", typ);
@@ -133,6 +137,13 @@ final class Gw {
         byte[] b;
         try (FileInputStream in = new FileInputStream(f)) { b = lesen(in); }
         post("/v1/rooms/" + enc(raum) + "/voice?ms=" + ms, mime, b);
+    }
+
+    /** Diktat: Aufnahme zur Gateway schicken und den erkannten Text zurueckbekommen (keine Nachricht im Raum). */
+    String transkript(File f, String mime) throws Exception {
+        byte[] b;
+        try (FileInputStream in = new FileInputStream(f)) { b = lesen(in); }
+        return post("/v1/transcribe", mime, b, 120000).optString("text", "");
     }
 
     void gelesen(String raum, String event) throws Exception {

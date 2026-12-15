@@ -16,7 +16,7 @@
     <string name="play">Play</string>
     <string name="view_photo">View photo</string>
     <string name="reply">Reply</string>
-    <string name="record_voice">Record voice message (hold 1)</string>
+    <string name="record_voice">Record voice message</string>
     <string name="refresh">Refresh</string>
     <string name="refreshing">Refreshing…</string>
     <string name="please_enter_message">Please enter a message</string>
@@ -30,6 +30,11 @@
     <string name="not_viewable">Cannot show</string>
     <string name="discarded">Discarded</string>
     <string name="record_hint">Dot: send · Back: discard</string>
+    <string name="dictate">Dictate (speech to text)</string>
+    <string name="dictate_hint">Release/Dot: done · Back: cancel</string>
+    <string name="transcribing">Transcribing…</string>
+    <string name="transcribe_failed">Transcription failed</string>
+    <string name="transcribe_empty">Nothing understood</string>
     <plurals name="new_messages">
         <item quantity="one">%1$d new message</item>
         <item quantity="other">%1$d new messages</item>

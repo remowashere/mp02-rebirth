@@ -16,7 +16,7 @@
     <string name="play">Afspelen</string>
     <string name="view_photo">Foto bekijken</string>
     <string name="reply">Antwoorden</string>
-    <string name="record_voice">Spraakbericht opnemen (houd 1 ingedrukt)</string>
+    <string name="record_voice">Spraakbericht opnemen</string>
     <string name="refresh">Vernieuwen</string>
     <string name="refreshing">Vernieuwen…</string>
     <string name="please_enter_message">Typ eerst een bericht</string>
@@ -30,6 +30,11 @@
     <string name="not_viewable">Kan niet tonen</string>
     <string name="discarded">Weggegooid</string>
     <string name="record_hint">Punt: versturen · Terug: weggooien</string>
+    <string name="dictate">Inspreken (naar tekst)</string>
+    <string name="dictate_hint">Loslaten/Punt: klaar · Terug: weg</string>
+    <string name="transcribing">Omzetten naar tekst…</string>
+    <string name="transcribe_failed">Omzetten mislukt</string>
+    <string name="transcribe_empty">Niets verstaan</string>
     <plurals name="new_messages">
         <item quantity="one">%1$d nieuw bericht</item>
         <item quantity="other">%1$d nieuwe berichten</item>

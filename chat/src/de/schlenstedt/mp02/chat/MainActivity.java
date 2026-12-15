@@ -15,6 +15,7 @@ import android.os.Handler;
 import android.os.SystemClock;
 import android.text.InputType;
 import android.text.Layout;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -64,7 +65,7 @@ public class MainActivity extends Activity {
     Faden fadenView;
     Punkt.Liste liste;
     Eingabe eingabe;
-    TextView toast, hinweis;
+    TextView toast, hinweis, kopf;
     LinearLayout spalte, box;
     Anzeige anzeige;
     ImageView bild;
@@ -112,8 +113,18 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(Punkt.ROW_X - 4, 0, 5, 12);
         box.addView(eingabe, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Vaste kop met de gespreksnaam (scrollt niet mee); scheidingslijntje eronder.
+        float sk = Punkt.scale(this);
+        kopf = text(18, Punkt.FG);
+        kopf.setSingleLine(true);
+        kopf.setEllipsize(TextUtils.TruncateAt.END);
+        kopf.setPadding((int) (10 * sk), (int) (5 * sk), (int) (8 * sk), (int) (5 * sk));
+        View streep = new View(this);
+        streep.setBackgroundColor(Punkt.FAINT);
         spalte = new LinearLayout(this);
         spalte.setOrientation(LinearLayout.VERTICAL);
+        spalte.addView(kopf, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        spalte.addView(streep, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, (int) sk)));
         spalte.addView(fadenView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         spalte.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         hinweis = text(20, Punkt.DIM);
@@ -304,6 +315,7 @@ public class MainActivity extends Activity {
 
     void oeffnen(String id, String name) {
         raum = id; raumName = name; vorher = null;
+        kopf.setText(name);
         nachrichten.clear();
         fadenView.set(name, new ArrayList<>(), -1);
         zeige(FADEN);
@@ -415,6 +427,7 @@ public class MainActivity extends Activity {
             it.add(new Punkt.Item(getString(R.string.view_photo))); aktionen.add(() -> bildZeigen(b));
         }
         it.add(new Punkt.Item(getString(R.string.reply))); aktionen.add(this::schreiben);
+        it.add(new Punkt.Item(getString(R.string.dictate))); aktionen.add(this::diktatStart);
         it.add(new Punkt.Item(getString(R.string.record_voice))); aktionen.add(this::aufnahmeStart);
         it.add(new Punkt.Item(getString(R.string.refresh))); aktionen.add(() -> { zeige(FADEN); ladeFaden(false); });
         liste.set(it, 0);
@@ -462,6 +475,7 @@ public class MainActivity extends Activity {
 
     final java.util.HashMap<String, String> dienste = new java.util.HashMap<>();
     String aufnahmeMime = "audio/mp4";
+    boolean diktat; // true: Aufnahme wird transkribiert (Text), nicht als Sprachnachricht gesendet
 
     void aufnahmeStart() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -470,6 +484,7 @@ public class MainActivity extends Activity {
             return;
         }
         spielStop();
+        diktat = false;
         // Signal nimmt Sprachnachrichten nur als AAC (ADTS) an, Telegram u. a. als MP4/M4A
         boolean adts = "signal".equals(dienste.get(raum));
         aufnahmeMime = adts ? "audio/aac" : "audio/mp4";
@@ -520,8 +535,80 @@ public class MainActivity extends Activity {
 
     void aufnahmeVerwerfen() {
         aufnahmeStop();
+        diktat = false;
         if (aufnahme != null && !aufnahme.delete()) aufnahme.deleteOnExit();
         zeige(FADEN);
+    }
+
+    // ---------------------------------------------------------------- Diktat (Sprache zu Text)
+
+    /** Wie die Aufnahme, aber das Ergebnis wird transkribiert; immer M4A (geht nicht als Audio in den Raum). */
+    void diktatStart() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 2);
+            zeige(FADEN);
+            return;
+        }
+        spielStop();
+        diktat = true;
+        aufnahmeMime = "audio/mp4";
+        aufnahme = new File(getCacheDir(), "diktat.m4a");
+        try {
+            rec = new MediaRecorder();
+            rec.setAudioSource(MediaRecorder.AudioSource.MIC);
+            rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+            rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+            rec.setAudioSamplingRate(16000);
+            rec.setAudioChannels(1);
+            rec.setAudioEncodingBitRate(32000);
+            rec.setMaxDuration((int) MAX_AUFNAHME);
+            rec.setOnInfoListener((r, what, extra) -> { if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED) diktatFertig(); });
+            rec.setOutputFile(aufnahme.getPath());
+            rec.prepare();
+            rec.start();
+        } catch (Exception e) {
+            if (rec != null) rec.release();
+            rec = null;
+            diktat = false;
+            zeige(FADEN);
+            melde(getString(R.string.mic_unavailable));
+            return;
+        }
+        aufnahmeStart = SystemClock.elapsedRealtime();
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        zeige(AUFNAHME);
+        h.post(tick);
+    }
+
+    /** Aufnahme beenden, zur Gateway schicken, erkannten Text zum Bearbeiten ins Schreibfeld legen. */
+    void diktatFertig() {
+        final long ms = SystemClock.elapsedRealtime() - aufnahmeStart;
+        boolean ok = aufnahmeStop();
+        diktat = false;
+        zeige(FADEN);
+        if (!ok || ms < 700) {
+            if (aufnahme != null && !aufnahme.delete()) aufnahme.deleteOnExit();
+            melde(getString(R.string.too_short));
+            return;
+        }
+        final File f = aufnahme;
+        final String r = raum, mime = aufnahmeMime;
+        final Gw g = gw;
+        melde(getString(R.string.transcribing));
+        bg.execute(() -> {
+            String text = null;
+            try { text = g.transkript(f, mime); } catch (Exception e) { }
+            if (!f.delete()) f.deleteOnExit();
+            final String t = text;
+            runOnUiThread(() -> {
+                if (t == null) { melde(getString(R.string.transcribe_failed)); return; }
+                if (t.trim().isEmpty()) { melde(getString(R.string.transcribe_empty)); return; }
+                if (r == null || !r.equals(raum)) return; // Raum inzwischen gewechselt
+                String prev = entwuerfe.get(r);
+                entwuerfe.put(r, (prev == null || prev.trim().isEmpty()) ? t : prev + " " + t);
+                schreiben();
+            });
+        });
     }
 
     void aufnahmeSenden() {
@@ -618,11 +705,17 @@ public class MainActivity extends Activity {
     int schreibenBeimLoslassen = -1;
 
     @Override public boolean onKeyLongPress(int c, KeyEvent e) {
-        if (c == KeyEvent.KEYCODE_1 && modus == FADEN) { aufnahmeStart(); return true; }
+        // 1 gedrueckt halten = diktieren (push-to-talk); Audio gibt es nur noch im Menue
+        if (c == KeyEvent.KEYCODE_1 && modus == FADEN) { diktatStart(); return true; }
         return super.onKeyLongPress(c, e);
     }
 
     @Override public boolean onKeyUp(int c, KeyEvent e) {
+        // 1 loslassen beendet das Diktat (push-to-talk). Ein kurzer Tipp (ohne Long-Press) macht nichts.
+        if (c == KeyEvent.KEYCODE_1) {
+            if (modus == AUFNAHME && diktat) diktatFertig();
+            return true;
+        }
         if (c == schreibenBeimLoslassen) {
             schreibenBeimLoslassen = -1;
             if (modus == FADEN) schreiben();
@@ -652,7 +745,7 @@ public class MainActivity extends Activity {
                     case KeyEvent.KEYCODE_DPAD_DOWN: if (!fadenView.bewegen(1)) { e.startTracking(); schreibenBeimLoslassen = c; } return true;
                     case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: nachrichtMenue(); return true;
                     case KeyEvent.KEYCODE_POUND: e.startTracking(); schreibenBeimLoslassen = c; return true;
-                    case KeyEvent.KEYCODE_1: e.startTracking(); return true; // lang: Sprachnachricht (Mikrofon auf der 1)
+                    case KeyEvent.KEYCODE_1: e.startTracking(); return true; // halten: diktieren (Mikrofon auf der 1)
                     case KeyEvent.KEYCODE_BACK: if (play != null) { spielStop(); melde(getString(R.string.stopped)); } else schliessen(); return true;
                 }
                 break;
@@ -670,7 +763,7 @@ public class MainActivity extends Activity {
                 break;
             case AUFNAHME:
                 switch (c) {
-                    case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: aufnahmeSenden(); return true;
+                    case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: if (diktat) diktatFertig(); else aufnahmeSenden(); return true;
                     case KeyEvent.KEYCODE_BACK: aufnahmeVerwerfen(); melde(getString(R.string.discarded)); return true;
                 }
                 return true;
@@ -703,7 +796,7 @@ public class MainActivity extends Activity {
             p.setColor(Punkt.DIM);
             String a = raumName;
             c.drawText(Punkt.fit(p, a, w - 20), (w - Math.min(w - 20, p.measureText(a))) / 2, hh * 0.3f + 105 * k, p);
-            String hint = getString(R.string.record_hint);
+            String hint = getString(diktat ? R.string.dictate_hint : R.string.record_hint);
             p.setTextSize(15 * k);
             c.drawText(Punkt.fit(p, hint, w - 10), Math.max(5, (w - p.measureText(hint)) / 2), hh - 10 * k, p);
         }

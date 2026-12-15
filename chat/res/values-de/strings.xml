@@ -16,7 +16,7 @@
     <string name="play">Abspielen</string>
     <string name="view_photo">Foto ansehen</string>
     <string name="reply">Antworten</string>
-    <string name="record_voice">Sprachnachricht aufnehmen (1 gedrückt halten)</string>
+    <string name="record_voice">Sprachnachricht aufnehmen</string>
     <string name="refresh">Aktualisieren</string>
     <string name="refreshing">Aktualisiert…</string>
     <string name="please_enter_message">Bitte Nachricht eingeben</string>
@@ -30,6 +30,11 @@
     <string name="not_viewable">Nicht anzeigbar</string>
     <string name="discarded">Verworfen</string>
     <string name="record_hint">Punkt: senden · Zurück: verwerfen</string>
+    <string name="dictate">Diktieren (Sprache zu Text)</string>
+    <string name="dictate_hint">Loslassen/Punkt: fertig · Zurück: abbrechen</string>
+    <string name="transcribing">Wird umgewandelt…</string>
+    <string name="transcribe_failed">Umwandlung fehlgeschlagen</string>
+    <string name="transcribe_empty">Nichts verstanden</string>
     <plurals name="new_messages">
         <item quantity="one">%1$d neue Nachricht</item>
         <item quantity="other">%1$d neue Nachrichten</item>

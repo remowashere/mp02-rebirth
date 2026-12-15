@@ -34,7 +34,7 @@ final class Faden extends View {
 
     Faden(Context c) { super(c); k = Punkt.scale(c); setFocusable(true); setDefaultFocusHighlightEnabled(false); p.setTypeface(Punkt.FONT); }
 
-    float zh() { return 24 * k * 1.12f; }
+    float zh() { return 22 * k * 1.12f; }
 
     /** Neuer Inhalt; start = Nachricht, die zuerst gewaehlt ist (-1 = die letzte). */
     void set(String titel, List<B> l, int start) {
@@ -49,8 +49,8 @@ final class Faden extends View {
 
     void anordnen() {
         breite = getWidth();
-        float max = breite - 5 * k - 82 * k - 24 * k, y = 34 * k;
-        p.setTextSize(24 * k);
+        float max = breite - 5 * k - 82 * k - 24 * k, y = 14 * k;
+        p.setTextSize(22 * k);
         for (B x : b) {
             x.zeilen.clear();
             wrap(p, x.text, max, x.zeilen);
@@ -111,8 +111,7 @@ final class Faden extends View {
         c.drawColor(Punkt.BG);
         if (getWidth() != breite) anordnen();
         float w = getWidth();
-        p.setTextSize(16 * k); p.setColor(Punkt.DIM);
-        c.drawText(Punkt.fit(p, titel, w - 10), Punkt.FOCUS_X, 22 * k - oben, p);
+        // De gespreksnaam staat nu in een vaste kopbalk (MainActivity), niet meer meescrollend hierin.
         for (int i = 0; i < b.size(); i++) {
             B x = b.get(i);
             float y = x.y - oben;
@@ -121,7 +120,7 @@ final class Faden extends View {
             p.setTextSize(16 * k); p.setColor(f ? Punkt.FG : Punkt.DIM);
             float dw = p.measureText(x.kopf);
             c.drawText(x.kopf, x.ich ? w - 5 * k - 11 * k - dw : 5 * k + 11 * k, y + 15 * k, p);
-            p.setTextSize(24 * k);
+            p.setTextSize(22 * k);
             float tw = 0;
             for (String z : x.zeilen) tw = Math.max(tw, p.measureText(z));
             float bw = tw + 24 * k, bx = x.ich ? w - 5 * k - bw : 5 * k;
