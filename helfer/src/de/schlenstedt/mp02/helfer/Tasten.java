@@ -15,8 +15,9 @@ import android.view.accessibility.AccessibilityEvent;
 
 /**
  * Systemweite Helfer ohne eigene Rechenarbeit: Android ruft den Dienst nur bei Tastendruck, Fensterwechsel
- * und Akku-Aenderungen auf. Tasten sieht er nur beim Klingeln und im Gespraech (Annehmen-Taste, Lautstaerke);
- * auf dem Startbildschirm gehen alle Tasten direkt an Punkt (keine Kuerzel mit # oder * lang mehr).
+ * und Akku-Aenderungen auf. Der Dienst sieht jetzt immer alle Tasten, fasst aber nur die Nachrichten-Taste
+ * (F1 -> Chat, systemweit, kurz wie lang) und im Anruf die Annehmen-/Lautstaerketasten an; alle anderen Tasten
+ * reicht er unveraendert an die Vordergrund-App durch.
  * Telefonieren: Bildschirm aus am Ohr, an beim Herunternehmen (Bewegungssensor, nur waehrend des Gespraechs).
  * Laden: bei 80 % einmal kurz vibrieren und Hinweis zeigen, damit der Akku geschont wird.
  */
@@ -48,7 +49,7 @@ public class Tasten extends AccessibilityService {
     };
 
     private final BroadcastReceiver an = new BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) { Hell.auto(c); if (Warm.modus(c) == 2) Warm.auto(c); Sensorruhe.apply(c); } // Sensorruhe auch hier: nach Neuinstallation fehlte beim ersten Start noch die Berechtigung
+        @Override public void onReceive(Context c, Intent i) { Hell.auto(c); if (Warm.modus(c) == 2) Warm.auto(c); Sensorruhe.apply(c); filtern(); } // Sensorruhe auch hier: nach Neuinstallation fehlte beim ersten Start noch die Berechtigung; filtern(): Schloss-Zustand nach dem Aufwachen neu bewerten
     };
 
     private Ohr ohr;
@@ -67,6 +68,8 @@ public class Tasten extends AccessibilityService {
         } catch (Exception e) { return false; }
     }
     private boolean callHeld; // Annehmen-Taste bis zum Loslassen beim Helfer lassen (sonst schaltet Punkts lange Taste den Lautsprecher wieder um)
+    private android.app.KeyguardManager keyguard;
+    private boolean gesperrt() { return keyguard != null && keyguard.isKeyguardLocked(); } // Schloss aktiv: Tasten dem Keyguard lassen
     private final android.telephony.PhoneStateListener anruf = new android.telephony.PhoneStateListener() {
         @Override public void onCallStateChanged(int state, String nr) {
             ringing = state == android.telephony.TelephonyManager.CALL_STATE_RINGING;
@@ -86,18 +89,19 @@ public class Tasten extends AccessibilityService {
         heben = new Annehmen(this);
         Vorwecker.plan(this);
         Sensorruhe.apply(this);
+        keyguard = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
         try { ((android.telephony.TelephonyManager) getSystemService(TELEPHONY_SERVICE)).listen(anruf, android.telephony.PhoneStateListener.LISTEN_CALL_STATE); } catch (Exception ignored) { }
         filtern();
     }
 
     /**
-     * Tasten laufen nur dann ueber den Helfer, wenn er sie braucht (Anruf, Gespraech).
-     * Sonst gehen sie direkt an die App: kein Umweg, keine Verzoegerung, und der Sperrbildschirm bekommt den
-     * ersten Druck auf die Punkt-Taste selbst (vorher erst beim zweiten).
+     * Der Helfer filtert Tasten, solange das Telefon entsperrt ist (um F1 -> Chat abzufangen) oder waehrend eines
+     * Anrufs (Annehmen-Taste). Am gesperrten Schloss filtert er NICHT: so bekommt der Keyguard jeden Druck selbst
+     * (kein verschlucktes erstes Zeichen bei der PIN) und die Nachrichten-Taste startet Chat nicht hinter dem Schloss.
      */
     private boolean filtert = true;
     private void filtern() {
-        boolean soll = ringing || offhook || callHeld; // Startbildschirm nicht: dort verschluckte der Umweg den ersten Druck
+        boolean soll = ringing || offhook || callHeld || !gesperrt(); // entsperrt: F1 abfangen; gesperrt (ohne Anruf): Tasten dem Keyguard lassen
         if (soll == filtert) return;
         android.accessibilityservice.AccessibilityServiceInfo info = getServiceInfo();
         if (info == null) return;
@@ -125,6 +129,11 @@ public class Tasten extends AccessibilityService {
     @Override protected boolean onKeyEvent(KeyEvent e) {
         if (ohr != null && ohr.atEar()) { ohr.off(); return true; } // Wange am Ohr: Taste schlucken, Bildschirm gleich wieder aus
         int k = e.getKeyCode();
+        if (k == KeyEvent.KEYCODE_F1) { // Nachrichten-Taste systemweit -> Chat (kurz wie lang gleich)
+            if (gesperrt()) return false; // am Schloss nichts tun: Taste dem Keyguard lassen, Chat nicht hinter das Schloss starten
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) oeffneChat();
+            return true; // alle F1-Aktionen (Wiederholung, Loslassen) schlucken
+        }
         if (eigenesTelefon && !callHeld) return false; // eigene Telefon-App: Tasten gehoeren ihr
         if (k == KeyEvent.KEYCODE_CALL && (ringing || callHeld)) return annehmTaste(e); // Annehmen-Taste: kurz = annehmen, lang = laut annehmen
         if (offhook && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN) && Einstellungen.get(this, Einstellungen.LAUT_PFEILE)) {
@@ -135,6 +144,16 @@ public class Tasten extends AccessibilityService {
             return true;
         }
         return false;
+    }
+
+    /** Nachrichten-Taste (F1): die Chat-App in den Vordergrund holen. Vom Dienst aus braucht es NEW_TASK. */
+    private void oeffneChat() {
+        try {
+            startActivity(new Intent(Intent.ACTION_MAIN)
+                .setClassName("de.schlenstedt.mp02.chat", "de.schlenstedt.mp02.chat.MainActivity")
+                .addCategory(Intent.CATEGORY_LAUNCHER)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+        } catch (Exception ignored) { }
     }
 
     /** Beim Klingeln gehoert die Annehmen-Taste dem Helfer: lang = annehmen mit Lautsprecher, kurz (beim Loslassen) = normal annehmen. */
